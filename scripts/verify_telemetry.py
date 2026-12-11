@@ -1,73 +1,121 @@
+"""Diagnostic verification script for GTA V (Legacy & Enhanced) telemetry mod & stream."""
+
+from __future__ import annotations
+
+import argparse
 import json
 import os
-import sys
-import time
-import tempfile
 from pathlib import Path
+import sys
+import tempfile
+import time
 
+SCRIPT_DIR = Path(__file__).resolve().parent
+COPILOT_ROOT = SCRIPT_DIR.parent
+COPILOT_APP = COPILOT_ROOT / "copilot_app"
+if str(COPILOT_APP) not in sys.path:
+    sys.path.insert(0, str(COPILOT_APP))
 
-GAME_ROOT = Path(os.environ.get("GTAV_GAME_PATH", r"D:\steam\steamapps\common\Grand Theft Auto V"))
-REQUIRED_FILES = (
-    "ScriptHookV.dll",
-    "dinput8.dll",
-    "ScriptHookVDotNet.dll",
-    "ScriptHookVDotNet2.dll",
-    "ScriptHookVDotNet3.dll",
-    "Rampage.asi",
+from capture_and_telemetry import (  # noqa: E402
+    diagnose_telemetry_environment,
+    discover_gta_game_dir,
+    read_telemetry_with_meta,
+    telemetry_path,
 )
+from win32_utils import find_gta_window  # noqa: E402
 
 
-def verify_telemetry_stream() -> int:
+def _component_state(game_root: Path, *names: str) -> tuple[str, str]:
+    for name in names:
+        p = game_root / name
+        if p.is_file():
+            return "OK", name
+    for name in names:
+        dp = game_root / f"{name}.disabled"
+        if dp.is_file():
+            return "DISABLED", f"{name}.disabled"
+    return "MISSING", names[0]
+
+
+def verify_telemetry_stream(explicit_game_path: str | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-    loader = "ScriptHookVDotNet-Loader.asi"
-    if not (GAME_ROOT / loader).is_file() and (GAME_ROOT / "ScriptHookVDotNet.asi").is_file():
-        loader = "ScriptHookVDotNet.asi"
-    script = Path("scripts", "GTAVTelemetryServer.dll")
-    if not (GAME_ROOT / script).is_file():
-        script = script.with_suffix(".cs")
-    required = (*REQUIRED_FILES, loader, script)
-    missing = [name for name in required if not (GAME_ROOT / name).is_file()]
-    for name in required:
-        state = "OK" if name not in missing else "MISSING"
-        print(f"[{state}] {GAME_ROOT / name}")
-
-    log_path = GAME_ROOT / "ScriptHookVDotNet.log"
-    compile_ok = False
-    if log_path.exists():
-        log = log_path.read_text(encoding="utf-8", errors="replace")
-        lines = log.rsplit("[DEBUG] Loading scripts from ", 1)[-1].splitlines()
-        matches = [line for line in lines if script.name in line]
-        print(f"[LOG] {log_path}")
-        print("\n".join(matches[-10:]) if matches else "[!] No telemetry script entry found in log.")
-        compile_errors = [
-            line for line in lines
-            if "[ERROR]" in line and script.name in line
-        ]
-        compile_ok = bool(matches) and not compile_errors
-        if compile_errors:
-            print("[!] Compilation errors detected:")
-            print("\n".join(compile_errors[-10:]))
+    running_win = find_gta_window(foreground_only=False)
+    if explicit_game_path:
+        game_root: Path | None = Path(explicit_game_path)
     else:
-        print(f"[!] ScriptHookVDotNet.log not found: {log_path}")
+        game_root = discover_gta_game_dir(running_win)
 
-    telemetry_path = Path(tempfile.gettempdir()) / "gtav_ai_telemetry.json"
-    if not telemetry_path.exists():
-        print(f"[!] Telemetry file not found: {telemetry_path}. Launch Story Mode first.")
-        return 1
+    print("=== 运行窗口与遥测文件 ===")
+    if running_win is not None:
+        print(f"[WINDOW] {running_win.process_name} ({running_win.edition}) hwnd={running_win.hwnd} title={running_win.title!r}")
+    else:
+        print("[WINDOW] 未检测到运行中的 GTA V 窗口")
 
-    try:
-        data = json.loads(telemetry_path.read_text(encoding="utf-8-sig"))
-        age_ms = int(time.time() * 1000) - int(data.get("timestamp", 0))
-    except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
-        print(f"[!] Telemetry is unreadable: {exc}")
-        return 1
+    tpath = telemetry_path()
+    data, age_s, t_status = read_telemetry_with_meta(stale_threshold_sec=5.0)
+    print(f"[STREAM] path={tpath} status={t_status}" + (f" age={age_s:.2f}s" if age_s is not None else ""))
 
-    print(f"[TELEMETRY] age={age_ms} ms")
-    print(json.dumps(data, ensure_ascii=False, indent=2))
-    return 0 if not missing and compile_ok and 0 <= age_ms < 5000 else 1
+    if game_root is not None and game_root.is_dir():
+        print(f"\n=== 游戏目录检查: {game_root} ===")
+        checks = [
+            ("ScriptHookV 核心", ("ScriptHookV.dll",)),
+            ("ASI 加载器", ("dinput8.dll", "xinput1_4.dll")),
+            ("BattlEye 禁用参数(可选)", ("args.txt",)),
+            ("SHVDN 引导器", ("ScriptHookVDotNet.asi", "ScriptHookVDotNet-Loader.asi")),
+            ("SHVDN v2", ("ScriptHookVDotNet2.dll",)),
+            ("SHVDN v3", ("ScriptHookVDotNet3.dll",)),
+            ("MinHook (Enhanced)", ("MinHook.x64.dll",)),
+            ("遥测脚本", (str(Path("scripts") / "GTAVTelemetryServer.dll"), str(Path("scripts") / "GTAVTelemetryServer.cs"))),
+        ]
+        for label, candidates in checks:
+            state, matched = _component_state(game_root, *candidates)
+            print(f"[{state:<8}] {label}: {game_root / matched}")
+
+        src_cs = COPILOT_ROOT / "gtav-telemetry-mod" / "GTAVTelemetryServer.cs"
+        deployed_dll = game_root / "scripts" / "GTAVTelemetryServer.dll"
+        if src_cs.is_file() and deployed_dll.is_file():
+            if src_cs.stat().st_mtime > deployed_dll.stat().st_mtime + 2:
+                print("[STALE   ] 游戏目录中的 GTAVTelemetryServer.dll 早于源码修改时间，建议重新编译部署")
+    else:
+        print("\n[!] 未定位到 GTA V 安装目录；可传 `--game-path <游戏目录>` 指定。")
+
+    diag = diagnose_telemetry_environment(
+        game_dir=game_root,
+        running_win=running_win,
+        telemetry_status=t_status,
+    )
+    print(f"\n=== 诊断结论 [{diag.code}] ===")
+    print(f"摘要: {diag.summary}")
+    print(f"详情: {diag.detail}")
+    if diag.action_hint:
+        print(f"建议: {diag.action_hint}")
+
+    tdir = Path(tempfile.gettempdir())
+    loaded_marker = tdir / "gtav_telemetry_mod_loaded.txt"
+    mod_err = tdir / "gtav_telemetry_mod_error.log"
+    if loaded_marker.is_file():
+        print(f"\n[MOD LOADED] {loaded_marker}")
+        print(loaded_marker.read_text(encoding="utf-8", errors="replace").strip())
+    if mod_err.is_file():
+        print(f"\n[MOD ERROR LOG] {mod_err}")
+        lines = mod_err.read_text(encoding="utf-8", errors="replace").splitlines()
+        print("\n".join(lines[-8:]))
+
+    if t_status == "fresh" and data:
+        print("\n=== 最新遥测样本 ===")
+        print(json.dumps(data, ensure_ascii=False, indent=2)[:1200])
+        return 0
+    return 1
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Verify GTA V (Legacy/Enhanced) telemetry setup and stream.")
+    parser.add_argument("--game-path", help="Explicit GTA V / GTA V Enhanced installation directory")
+    args = parser.parse_args(argv)
+    return verify_telemetry_stream(args.game_path)
 
 
 if __name__ == "__main__":
-    raise SystemExit(verify_telemetry_stream())
+    raise SystemExit(main())

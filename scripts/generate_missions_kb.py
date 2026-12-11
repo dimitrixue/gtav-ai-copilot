@@ -77,16 +77,38 @@ def wiki_links(text: str) -> list[tuple[str, str]]:
     return result
 
 
+def _unwrap_display_templates(markup: str) -> str:
+    text = markup
+    # Unwrap {{color|...|TEXT}}, {{col|...|TEXT}}, {{font color|...|TEXT}}, {{Mission objective|...|TEXT}}
+    for pattern in (
+        r"\{\{\s*(?:color|col|font\s*color)\s*\|[^|{}]*\|([^{}]+?)\s*\}\}",
+        r"\{\{\s*(?:Mission\s*objective)\s*\|(?:[^|{}]*\|)*([^{}]+?)\s*\}\}",
+        r"\{\{\s*(?:gtav|key|control|kbd)\s*\|([^{}]+?)\s*\}\}",
+    ):
+        for _ in range(4):
+            updated = re.sub(pattern, r"\1", text, flags=re.I)
+            if updated == text:
+                break
+            text = updated
+    return text
+
+
 def plain_text(markup: str) -> str:
     text = re.sub(r"<!--.*?-->", " ", markup, flags=re.S)
-    text = re.sub(r"\{\{[^{}]*\}\}", " ", text)
+    text = re.sub(r"<gallery\b[^>]*>.*?</gallery>", " ", text, flags=re.S | re.I)
+    text = _unwrap_display_templates(text)
+    for _ in range(3):
+        updated = re.sub(r"\{\{[^{}]*\}\}", " ", text)
+        if updated == text:
+            break
+        text = updated
+    text = re.sub(r"\[\[(?:File|Image):[^\]]+\]\]", " ", text, flags=re.I)
     text = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", text)
     text = re.sub(r"\[\[([^\]]+)\]\]", r"\1", text)
     text = re.sub(r"\[(?:https?://\S+\s+)?([^\]]+)\]", r"\1", text)
     text = re.sub(r"</?(?:small|br|div|span|p|ref|nowiki|center|blockquote)[^>]*>", " ", text, flags=re.I)
     text = re.sub(r"<ref[^>]*/>", " ", text, flags=re.I)
     text = re.sub(r"'{2,5}", "", text)
-    text = re.sub(r"\[\[File:[^\]]+\]\]", " ", text, flags=re.I)
     text = re.sub(r"\s+", " ", text)
     return text.strip(" |\t\r\n")
 
@@ -142,7 +164,7 @@ def mission_catalog() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
 
 
 def section_text(text: str, heading: str) -> str:
-    match = re.search(rf"(?m)^=={re.escape(heading)}==\s*$", text)
+    match = re.search(rf"(?m)^==\s*{re.escape(heading)}\s*==\s*$", text)
     if not match:
         return ""
     next_heading = re.search(r"(?m)^==[^=].*?==\s*$", text[match.end():])
@@ -184,7 +206,15 @@ def extract_walkthrough(section: str) -> list[str]:
                     paragraphs.append(value)
             result.append(" ".join([heading, *paragraphs]))
         return result
-    return extract_bullets(section)
+    bullets = extract_bullets(section)
+    if bullets:
+        return bullets
+    paragraphs: list[str] = []
+    for chunk in re.split(r"\n\s*\n", section):
+        value = plain_text(chunk)
+        if value and len(value) >= 20 and not value.startswith(("==", "{|", "|")):
+            paragraphs.append(value)
+    return paragraphs
 
 
 def extract_gold_medals(section: str) -> list[dict[str, str]]:

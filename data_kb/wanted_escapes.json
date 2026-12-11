@@ -1,0 +1,747 @@
+{
+  "module": "wanted_escapes",
+  "game": "GTA V",
+  "mode": "story",
+  "version": "1.0",
+  "notes": "Story-mode mechanics only. GTA Online differs (Lester bribe, disguises). Times are approximate.",
+  "core_rules": [
+    {
+      "id": "rule_line_of_sight",
+      "text": "The wanted system runs on line of sight. While any officer, car or helicopter can see the player, stars stay solid and the chase continues.",
+      "tags": [
+        "mechanic",
+        "all_levels"
+      ]
+    },
+    {
+      "id": "rule_search_cones",
+      "text": "Once sight is broken, stars flash and police search the last known position. Their vision cones show on the minimap; staying outside every cone lets the countdown run.",
+      "tags": [
+        "mechanic",
+        "all_levels"
+      ]
+    },
+    {
+      "id": "rule_search_timer",
+      "text": "Stars clear after staying unseen for a set time. Being spotted again resets the countdown.",
+      "timers_seconds": {
+        "1": 30,
+        "2": 45,
+        "3": 60,
+        "4": 75,
+        "5": 90
+      },
+      "tags": [
+        "mechanic",
+        "timer"
+      ]
+    },
+    {
+      "id": "rule_last_known_vehicle",
+      "text": "Dispatch tracks the last known position and the vehicle the player was seen in. Swapping vehicles out of sight helps; swapping in view does not.",
+      "tags": [
+        "mechanic",
+        "vehicle_swap"
+      ]
+    },
+    {
+      "id": "rule_radar_arrow",
+      "text": "When hidden in a secluded spot, the player's radar arrow turns from white to grey, signalling police are less likely to find them there.",
+      "tags": [
+        "mechanic",
+        "hiding"
+      ]
+    },
+    {
+      "id": "rule_stationary_high_stars",
+      "text": "At low stars, staying still in a hidden spot works. At 4-5 stars, staying still usually gets the player found; keep moving away from the search area.",
+      "tags": [
+        "mechanic",
+        "high_stars"
+      ]
+    }
+  ],
+  "star_levels": [
+    {
+      "stars": 1,
+      "typical_triggers": [
+        "stealing a car in view",
+        "hitting or attacking civilians",
+        "firing a gun in public",
+        "hit-and-run",
+        "trespassing at night at the Golf Club or Kortz Center"
+      ],
+      "response": [
+        "patrol officers on foot and in cruisers",
+        "security guards",
+        "guard dogs"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "stars": 2,
+      "typical_triggers": [
+        "resisting arrest",
+        "robbing a convenience store",
+        "attacking paramedics or firefighters",
+        "entering Bolingbroke Penitentiary",
+        "entering Fort Zancudo airspace"
+      ],
+      "response": [
+        "backup units",
+        "more aggressive pursuit driving",
+        "officers shoot more readily"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "stars": 3,
+      "typical_triggers": [
+        "attacking or killing police",
+        "shooting down aircraft",
+        "entering the LSIA runway area",
+        "going past the front desk at Mission Row station"
+      ],
+      "response": [
+        "armoured officers",
+        "single-car roadblocks, sometimes spike strips",
+        "police Maverick helicopter with marksmen",
+        "Predator boats if in water"
+      ],
+      "difficulty": "medium",
+      "special": "Saving at a safehouse no longer clears stars at 3+."
+    },
+    {
+      "stars": 4,
+      "typical_triggers": [
+        "continued attacks on police",
+        "entering Fort Zancudo grounds",
+        "entering the Port of Los Santos naval area",
+        "entering Humane Labs"
+      ],
+      "response": [
+        "NOOSE in Granger SUVs",
+        "second helicopter",
+        "NOOSE rappelling from helicopters",
+        "tear gas",
+        "larger roadblocks",
+        "military (jets, Crusaders, Rhino tank) only at Fort Zancudo"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "stars": 5,
+      "typical_triggers": [
+        "sustained violence at 4 stars",
+        "firing rockets from an aircraft (instant 5 stars)"
+      ],
+      "response": [
+        "possible third helicopter",
+        "every unit pursues and rams"
+      ],
+      "difficulty": "very_hard"
+    }
+  ],
+  "restricted_areas": [
+    {
+      "id": "area_golf_club",
+      "name": "Los Santos Golf Club (night)",
+      "stars": 1
+    },
+    {
+      "id": "area_kortz",
+      "name": "Kortz Center (night)",
+      "stars": 1
+    },
+    {
+      "id": "area_bolingbroke",
+      "name": "Bolingbroke Penitentiary",
+      "stars": 2
+    },
+    {
+      "id": "area_backlot",
+      "name": "Backlot City (before Mr. Richards)",
+      "stars": 2
+    },
+    {
+      "id": "area_zancudo_air",
+      "name": "Fort Zancudo airspace",
+      "stars": 2,
+      "escalates_to": 4,
+      "note": "Escalates after roughly 10 seconds if the player stays."
+    },
+    {
+      "id": "area_lsia_tarmac",
+      "name": "LSIA runways and tarmac",
+      "stars": 3,
+      "note": "Flying over gives 2 stars, rising to 3 if the player lingers."
+    },
+    {
+      "id": "area_mission_row",
+      "name": "Mission Row Police Station past reception",
+      "stars": 3
+    },
+    {
+      "id": "area_zancudo_ground",
+      "name": "Fort Zancudo grounds",
+      "stars": 4
+    },
+    {
+      "id": "area_naval_port",
+      "name": "Port of Los Santos naval/military section",
+      "stars": 4
+    },
+    {
+      "id": "area_humane_labs",
+      "name": "Humane Labs and Research",
+      "stars": 4
+    }
+  ],
+  "clear_methods": [
+    {
+      "id": "clear_evade",
+      "name": "Break sight and wait out the timer",
+      "works_at_stars": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "how": "Leave every search cone and stay unseen until the stars disappear.",
+      "reliability": "high"
+    },
+    {
+      "id": "clear_respray",
+      "name": "Respray at Los Santos Customs or Beeker's Garage",
+      "works_at_stars": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "how": "Drive in while police cannot see the car. The respray clears the wanted level.",
+      "requires": [
+        "mod shops unlocked (after the mission Father/Son)",
+        "no officer has eyes on the car",
+        "a land vehicle the shop accepts"
+      ],
+      "fails_when": "Police are actively chasing in view; the shop door will not take the player.",
+      "reliability": "high",
+      "see_locations": "locations.json#mod_shops"
+    },
+    {
+      "id": "clear_safehouse_save",
+      "name": "Save at a safehouse bed",
+      "works_at_stars": [
+        1,
+        2
+      ],
+      "how": "Reach the character's own safehouse and save.",
+      "reliability": "high",
+      "see_locations": "locations.json#safehouses"
+    },
+    {
+      "id": "clear_cheat",
+      "name": "Lower Wanted Level cheat",
+      "works_at_stars": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "how": "Removes one star per use.",
+      "codes": {
+        "playstation": "R1, R1, Circle, R2, Right, Left, Right, Left, Right, Left",
+        "xbox": "RB, RB, B, RT, Right, Left, Right, Left, Right, Left",
+        "pc": "type LAWYERUP in the console (~)",
+        "phone": "1-999-5299-3787"
+      },
+      "caveat": "Cheats disable achievements/trophies until the game is reloaded without saving.",
+      "reliability": "high"
+    },
+    {
+      "id": "clear_death_arrest",
+      "name": "Get wasted or busted",
+      "works_at_stars": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "how": "Respawns the player clean at a hospital or police station.",
+      "cost": "Hospital bill or bail, and the player loses some weapons/ammo when busted.",
+      "reliability": "high",
+      "recommend": false
+    }
+  ],
+  "situational_tactics": [
+    {
+      "id": "tac_tunnel",
+      "name": "Dive into a tunnel",
+      "when": {
+        "stars_max": 4,
+        "context": [
+          "in_vehicle",
+          "urban"
+        ]
+      },
+      "how": "Enter a road tunnel, the metro tunnels, or the Los Santos storm drains. Concrete overhead blocks the helicopter, and pursuers lose the trail once the player turns off.",
+      "good_spots": [
+        "loc_storm_drains",
+        "loc_metro_tunnels",
+        "loc_downtown_underpasses",
+        "loc_braddock_tunnel"
+      ],
+      "risk": "Metro tunnels have trains; dead ends trap the player."
+    },
+    {
+      "id": "tac_parking_garage",
+      "name": "Hide in a multi-storey car park",
+      "when": {
+        "stars_max": 3,
+        "context": [
+          "in_vehicle",
+          "urban"
+        ]
+      },
+      "how": "Drive into an upper level and park in a corner. The roof blocks helicopters and the cones rarely sweep upper floors.",
+      "pairs_with": "tac_vehicle_swap"
+    },
+    {
+      "id": "tac_under_bridge",
+      "name": "Park under a bridge or overpass",
+      "when": {
+        "stars_max": 3,
+        "context": [
+          "in_vehicle",
+          "on_foot"
+        ]
+      },
+      "how": "Stop under a freeway interchange or the LS River bridges. Blocks helicopter sight; good while the timer runs at low stars.",
+      "good_spots": [
+        "loc_ls_river_channel"
+      ]
+    },
+    {
+      "id": "tac_alley_bushes",
+      "name": "Duck into alleys or bushes on foot",
+      "when": {
+        "stars_max": 2,
+        "context": [
+          "on_foot"
+        ]
+      },
+      "how": "Crouch (stealth mode) in an alley, behind a dumpster or in thick bushes. Works best at 1-2 stars.",
+      "note": "Story mode does not let the player go inside most houses; 'hiding in a house' should translate to garages, carports, backyards, alleys and interiors that are open (shops, the Vanilla Unicorn, safehouses)."
+    },
+    {
+      "id": "tac_vehicle_swap",
+      "name": "Swap vehicles out of sight",
+      "when": {
+        "stars_min": 1,
+        "context": [
+          "in_vehicle"
+        ]
+      },
+      "how": "Break sight, ditch the seen vehicle, take a different-looking one and drive calmly away from the search area.",
+      "note": "Changing cars in view does nothing; police update the description."
+    },
+    {
+      "id": "tac_police_vehicle",
+      "name": "Take a police vehicle",
+      "when": {
+        "stars_min": 1,
+        "context": [
+          "on_foot",
+          "in_vehicle"
+        ]
+      },
+      "how": "Grab an abandoned cruiser or police bike at a roadblock. It is fast, tough and has its own siren to clear traffic.",
+      "limits": "In story mode it does NOT disguise the player or clear the wanted level; police keep chasing. Treat it as a fast escape car, then swap out of sight.",
+      "best_at": "Roadblocks at 3+ stars, where officers have left cars behind."
+    },
+    {
+      "id": "tac_water_dive",
+      "name": "Go underwater",
+      "when": {
+        "stars_min": 1,
+        "context": [
+          "near_water",
+          "on_foot",
+          "boat"
+        ]
+      },
+      "how": "Swim out and dive. Police cannot see a submerged player; surface for air only outside the cones. With scuba gear (from a boat or after certain missions), stay down until the stars clear.",
+      "risk": "Predator boats at 3+ stars; sharks in deep water; oxygen without scuba is limited."
+    },
+    {
+      "id": "tac_rail",
+      "name": "Use the railway",
+      "when": {
+        "stars_max": 4,
+        "context": [
+          "in_vehicle",
+          "rural"
+        ]
+      },
+      "how": "Drive on the rail tracks; most police cars struggle to follow and the line runs through tunnels.",
+      "risk": "Oncoming trains."
+    },
+    {
+      "id": "tac_semi_trucks",
+      "name": "Use traffic as cover on freeways",
+      "when": {
+        "stars_max": 3,
+        "context": [
+          "in_vehicle",
+          "highway"
+        ]
+      },
+      "how": "Long straight roads are bad, but tractor-trailers can block line of sight. Leave the freeway at the first exit after breaking sight."
+    },
+    {
+      "id": "tac_air_escape",
+      "name": "Escape by aircraft",
+      "when": {
+        "stars_max": 3,
+        "context": [
+          "airfield"
+        ]
+      },
+      "how": "Planes and helicopters out-run ground units quickly. Fly low behind terrain to break helicopter sight.",
+      "risk": "At 3+ stars police helicopters follow; do not fly over Fort Zancudo or LSIA restricted zones."
+    },
+    {
+      "id": "tac_kill_helicopter",
+      "name": "Bring down the helicopter",
+      "when": {
+        "stars_min": 3,
+        "context": [
+          "any"
+        ]
+      },
+      "how": "Shoot the pilot or the tail rotor, or lure it into the RON Alternates Wind Farm turbines.",
+      "tradeoff": "Killing police may raise the level; only worth it if the helicopter is the only unit with sight."
+    },
+    {
+      "id": "tac_special_ability",
+      "name": "Use the character's special ability",
+      "when": {
+        "stars_min": 2,
+        "context": [
+          "any"
+        ]
+      },
+      "by_character": {
+        "franklin": "Driving slow-motion: thread through roadblocks and traffic.",
+        "michael": "Bullet time: clear officers blocking the exit.",
+        "trevor": "Red Mist rage: take less damage and deal more when forced to fight out."
+      }
+    },
+    {
+      "id": "tac_rural_offroad",
+      "name": "Go off-road in Blaine County",
+      "when": {
+        "stars_max": 4,
+        "context": [
+          "in_vehicle",
+          "rural"
+        ]
+      },
+      "how": "Head into hills, forests (Mount Chiliad, Raton Canyon) or the Alamo Sea shore. Fewer units spawn and trees break helicopter sight."
+    }
+  ],
+  "blocked_while_wanted": [
+    {
+      "id": "blocked_switch",
+      "text": "Character switching is unavailable while wanted; lose the stars first."
+    },
+    {
+      "id": "blocked_missions",
+      "text": "Story and side missions cannot be started while wanted."
+    }
+  ],
+  "avoid": [
+    {
+      "id": "avoid_motorbike_high",
+      "text": "Motorbikes and open-top cars at 3+ stars: the rider gets shot off."
+    },
+    {
+      "id": "avoid_long_roads",
+      "text": "Long straight roads and open desert at 3+ stars: helicopters keep sight."
+    },
+    {
+      "id": "avoid_map_edge",
+      "text": "Far out at sea: boat engines cut out near the map edge and sharks appear."
+    },
+    {
+      "id": "avoid_respray_in_view",
+      "text": "Driving into a mod shop while police watch: it will not clear the level."
+    },
+    {
+      "id": "avoid_restricted",
+      "text": "Escape routes through Fort Zancudo, LSIA tarmac or the naval port add stars."
+    }
+  ],
+  "decision_hints": [
+    "If stars <= 2 and the safehouse is close: go save.",
+    "If in a land vehicle and a mod shop is nearby: break sight first, then respray.",
+    "If a helicopter is overhead: get under cover (tunnel, garage, bridge, trees) before anything else.",
+    "If near water: diving is the most reliable way to vanish.",
+    "If at 4-5 stars in the city: keep moving, chain cover (tunnel then garage), swap cars out of sight, head away from the cones.",
+    "If the player is at a roadblock: a left-behind police car is the fastest way through."
+  ],
+  "sources": [
+    "https://www.grandtheftwiki.com/Wanted_Level_in_GTA_V",
+    "https://gta.wiki/wiki/Wanted_Level_in_GTA_V",
+    "https://orcz.com/GTA_V:_Wanted_Level"
+  ],
+  "source_archive": "gta5-knowledge-partial.zip",
+  "locations": {
+    "escape_spots": {
+      "loc_storm_drains": {
+        "id": "loc_storm_drains",
+        "name": "LS River storm drain channels",
+        "region": "reg_los_santos",
+        "type": "tunnel_channel",
+        "best_for": [
+          "in_vehicle",
+          "on_foot"
+        ],
+        "why": "Long concrete channel with drain tunnels and bridges overhead that block helicopter sight."
+      },
+      "loc_ls_river_channel": {
+        "id": "loc_ls_river_channel",
+        "name": "Bridges over the LS River",
+        "region": "reg_los_santos",
+        "type": "bridge_cover",
+        "best_for": [
+          "in_vehicle"
+        ],
+        "why": "Many crossing bridges to park under while the timer runs."
+      },
+      "loc_metro_tunnels": {
+        "id": "loc_metro_tunnels",
+        "name": "Los Santos Metro tunnels",
+        "region": "reg_los_santos",
+        "type": "tunnel",
+        "best_for": [
+          "in_vehicle",
+          "on_foot"
+        ],
+        "why": "Underground track hides the player completely.",
+        "risk": "Trains."
+      },
+      "loc_downtown_underpasses": {
+        "id": "loc_downtown_underpasses",
+        "name": "Downtown freeway underpasses and interchanges",
+        "region": "reg_los_santos",
+        "type": "bridge_cover",
+        "best_for": [
+          "in_vehicle"
+        ],
+        "why": "Stacked freeways overhead break helicopter sight."
+      },
+      "loc_parking_garages": {
+        "id": "loc_parking_garages",
+        "name": "Multi-storey car parks (Downtown, Pillbox Hill, Del Perro, near LSIA)",
+        "region": "reg_los_santos",
+        "type": "garage",
+        "best_for": [
+          "in_vehicle",
+          "vehicle_swap"
+        ],
+        "why": "Roof cover plus parked cars to swap into."
+      },
+      "loc_braddock_tunnel": {
+        "id": "loc_braddock_tunnel",
+        "name": "Braddock rail tunnel",
+        "region": "reg_blaine",
+        "type": "tunnel",
+        "best_for": [
+          "in_vehicle",
+          "on_foot"
+        ],
+        "why": "Long rail tunnel through Mount Chiliad area.",
+        "risk": "Trains."
+      },
+      "loc_chiliad_forest": {
+        "id": "loc_chiliad_forest",
+        "name": "Mount Chiliad and Paleto forests",
+        "region": "reg_blaine",
+        "type": "terrain_cover",
+        "best_for": [
+          "in_vehicle",
+          "on_foot"
+        ],
+        "why": "Dense trees block helicopter sight; few patrols."
+      },
+      "loc_raton_canyon": {
+        "id": "loc_raton_canyon",
+        "name": "Raton Canyon",
+        "region": "reg_blaine",
+        "type": "terrain_cover",
+        "best_for": [
+          "in_vehicle",
+          "boat"
+        ],
+        "why": "Steep canyon walls and river."
+      },
+      "loc_ocean": {
+        "id": "loc_ocean",
+        "name": "Pacific coast / open ocean",
+        "region": "both",
+        "type": "water",
+        "best_for": [
+          "on_foot",
+          "boat"
+        ],
+        "why": "Diving hides the player.",
+        "risk": "Sharks, Predator boats at 3+ stars."
+      },
+      "loc_alamo_sea": {
+        "id": "loc_alamo_sea",
+        "name": "Alamo Sea",
+        "region": "reg_blaine",
+        "type": "water",
+        "best_for": [
+          "on_foot",
+          "boat"
+        ],
+        "why": "Inland lake next to Sandy Shores; diving works here too."
+      },
+      "loc_wind_farm": {
+        "id": "loc_wind_farm",
+        "name": "RON Alternates Wind Farm",
+        "region": "reg_blaine",
+        "type": "trap",
+        "best_for": [
+          "helicopter_pursuit"
+        ],
+        "why": "Pursuing helicopters can crash into turbines."
+      }
+    },
+    "mod_shops": {
+      "shop_lsc_burton": {
+        "id": "shop_lsc_burton",
+        "name": "Los Santos Customs - Burton",
+        "area": "Carcer Way, Burton",
+        "region": "reg_los_santos",
+        "clears_wanted": true
+      },
+      "shop_lsc_lamesa": {
+        "id": "shop_lsc_lamesa",
+        "name": "Los Santos Customs - La Mesa",
+        "area": "Popular Street, La Mesa",
+        "region": "reg_los_santos",
+        "clears_wanted": true
+      },
+      "shop_lsc_lsia": {
+        "id": "shop_lsc_lsia",
+        "name": "Los Santos Customs - LSIA",
+        "area": "Greenwich Parkway, near the airport",
+        "region": "reg_los_santos",
+        "clears_wanted": true
+      },
+      "shop_lsc_harmony": {
+        "id": "shop_lsc_harmony",
+        "name": "Los Santos Customs - Harmony",
+        "area": "Route 68, Harmony",
+        "region": "reg_blaine",
+        "clears_wanted": true,
+        "purchasable": {
+          "by": "franklin",
+          "price": 349000,
+          "weekly_income": 1600,
+          "unlock": "after Nervous Ron",
+          "perk": "free mods for Franklin here"
+        }
+      },
+      "shop_beekers": {
+        "id": "shop_beekers",
+        "name": "Beeker's Garage",
+        "area": "Paleto Bay",
+        "region": "reg_blaine",
+        "clears_wanted": true
+      }
+    },
+    "safehouses": {
+      "safe_michael_rockford": {
+        "id": "safe_michael_rockford",
+        "name": "Michael's mansion",
+        "character": "michael",
+        "area": "Rockford Hills",
+        "region": "reg_los_santos",
+        "features": [
+          "save bed",
+          "wardrobe",
+          "garage"
+        ]
+      },
+      "safe_franklin_strawberry": {
+        "id": "safe_franklin_strawberry",
+        "name": "Franklin's aunt's house",
+        "character": "franklin",
+        "area": "Forum Drive, Strawberry",
+        "region": "reg_los_santos",
+        "features": [
+          "save bed",
+          "wardrobe"
+        ],
+        "note": "Franklin's starting home; he moves out partway through the story."
+      },
+      "safe_franklin_vinewood": {
+        "id": "safe_franklin_vinewood",
+        "name": "Franklin's Vinewood Hills house",
+        "character": "franklin",
+        "area": "Whispymound Drive, Vinewood Hills",
+        "region": "reg_los_santos",
+        "features": [
+          "save bed",
+          "wardrobe",
+          "garage"
+        ],
+        "note": "Becomes Franklin's main home mid-story."
+      },
+      "safe_trevor_trailer": {
+        "id": "safe_trevor_trailer",
+        "name": "Trevor's trailer",
+        "character": "trevor",
+        "area": "Sandy Shores",
+        "region": "reg_blaine",
+        "features": [
+          "save bed",
+          "wardrobe"
+        ],
+        "note": "Close to the Sandy Shores airfield."
+      },
+      "safe_trevor_floyd": {
+        "id": "safe_trevor_floyd",
+        "name": "Floyd's apartment",
+        "character": "trevor",
+        "area": "Vespucci Beach",
+        "region": "reg_los_santos",
+        "features": [
+          "save bed",
+          "wardrobe"
+        ]
+      },
+      "safe_trevor_unicorn": {
+        "id": "safe_trevor_unicorn",
+        "name": "Vanilla Unicorn office",
+        "character": "trevor",
+        "area": "Strawberry",
+        "region": "reg_los_santos",
+        "features": [
+          "save bed",
+          "wardrobe"
+        ],
+        "note": "Available to Trevor later in the story."
+      }
+    }
+  }
+}

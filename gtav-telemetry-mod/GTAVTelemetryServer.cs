@@ -4,6 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Drawing;
 using System.Text;
+using System.Threading;
 using System.Web.Script.Serialization;
 using GTA;
 using GTA.Math;
@@ -17,12 +18,24 @@ namespace GTAVCopilotTelemetry
         private readonly string _telemetryFilePath;
         private readonly string _commandsFilePath;
         private readonly string _staticPoisFilePath;
+        private readonly string _modErrorLogPath;
+        private readonly string _modLoadedMarkerPath;
         private readonly JavaScriptSerializer _serializer = new JavaScriptSerializer();
         private DateTime _lastIoUtc = DateTime.MinValue;
+        private DateTime _lastErrorLogUtc = DateTime.MinValue;
         private DateTime _commandsExpireUtc = DateTime.MinValue;
         private bool _staticPoisExported;
         private List<Dictionary<string, object>> _drawMarkers = new List<Dictionary<string, object>>();
         private string _notification;
+        private Blip _evasionBlip;
+        private bool _hasGpsTarget;
+        private Vector3 _gpsTarget;
+        private int _gpsDirection;
+        private float _gpsDistM;
+        private string _hudArrow = "";
+        private float? _hudBearingDeg;
+        private string _hudText = "";
+        private Color _hudColor = Color.FromArgb(230, 0, 220, 140);
 
         private static readonly string[] KnownMissionScripts = new string[]
         {
@@ -46,11 +59,59 @@ namespace GTAVCopilotTelemetry
 
         public GTAVTelemetryMod()
         {
-            _telemetryFilePath = Path.Combine(Path.GetTempPath(), "gtav_ai_telemetry.json");
-            _commandsFilePath = Path.Combine(Path.GetTempPath(), "gtav_ai_commands.json");
-            _staticPoisFilePath = Path.Combine(Path.GetTempPath(), "gtav_engine_static_pois.json");
+            string tempDir = Path.GetTempPath();
+            _telemetryFilePath = Path.Combine(tempDir, "gtav_ai_telemetry.json");
+            _commandsFilePath = Path.Combine(tempDir, "gtav_ai_commands.json");
+            _staticPoisFilePath = Path.Combine(tempDir, "gtav_engine_static_pois.json");
+            _modErrorLogPath = Path.Combine(tempDir, "gtav_telemetry_mod_error.log");
+            _modLoadedMarkerPath = Path.Combine(tempDir, "gtav_telemetry_mod_loaded.txt");
+            WriteLoadedMarker();
             Tick += OnTick;
             Interval = 0;
+        }
+
+        private void WriteLoadedMarker()
+        {
+            try
+            {
+                string ver = typeof(Script).Assembly.GetName().Version != null
+                    ? typeof(Script).Assembly.GetName().Version.ToString()
+                    : "unknown";
+                string text = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "loaded_utc={0:O}\r\ntelemetry_path={1}\r\nshvdn_version={2}\r\n",
+                    DateTime.UtcNow,
+                    _telemetryFilePath,
+                    ver);
+                WriteAtomic(_modLoadedMarkerPath, text);
+            }
+            catch (Exception)
+            {
+            }
+        }
+
+        private void LogModError(string stage, Exception ex)
+        {
+            try
+            {
+                DateTime now = DateTime.UtcNow;
+                if ((now - _lastErrorLogUtc).TotalSeconds < 5.0) return;
+                _lastErrorLogUtc = now;
+                FileInfo info = new FileInfo(_modErrorLogPath);
+                if (info.Exists && info.Length > 65536)
+                    File.WriteAllText(_modErrorLogPath, "", new UTF8Encoding(false));
+                string msg = string.Format(
+                    CultureInfo.InvariantCulture,
+                    "[{0:O}] [{1}] {2}: {3}\r\n",
+                    now,
+                    stage,
+                    ex.GetType().Name,
+                    ex.Message);
+                File.AppendAllText(_modErrorLogPath, msg, new UTF8Encoding(false));
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private void OnTick(object sender, EventArgs e)
@@ -75,8 +136,46 @@ namespace GTAVCopilotTelemetry
                 }
                 DrawCommands(playerPed);
             }
+            catch (Exception ex)
+            {
+                LogModError("OnTick", ex);
+            }
+        }
+
+        private static string SafeZoneName(Vector3 pos)
+        {
+            try { return World.GetZoneLocalizedName(pos) ?? ""; }
+            catch (Exception) { return ""; }
+        }
+
+        private static string SafeStreetName(Vector3 pos)
+        {
+            try { return World.GetStreetName(pos) ?? ""; }
+            catch (Exception) { return ""; }
+        }
+
+        private static string SafeWeaponName(Ped playerPed)
+        {
+            try
+            {
+                if (playerPed.Weapons != null && playerPed.Weapons.Current != null)
+                    return playerPed.Weapons.Current.Hash.ToString();
+            }
             catch (Exception)
             {
+            }
+            return "Unarmed";
+        }
+
+        private static int SafeWantedLevel()
+        {
+            try
+            {
+                return Function.Call<int>(Hash.GET_PLAYER_WANTED_LEVEL, Game.Player);
+            }
+            catch (Exception)
+            {
+                return 0;
             }
         }
 
@@ -84,38 +183,96 @@ namespace GTAVCopilotTelemetry
         {
             try
             {
-
                 Vector3 pos = playerPed.Position;
                 float heading = playerPed.Heading;
+                bool inVeh = playerPed.IsInVehicle();
+                Vehicle currentVeh = inVeh ? playerPed.CurrentVehicle : null;
+                float speedMps = (currentVeh != null && currentVeh.Exists())
+                    ? currentVeh.Velocity.Length()
+                    : playerPed.Velocity.Length();
                 string protagonist = "Unknown";
                 int modelHash = playerPed.Model.Hash;
                 if (modelHash == unchecked((int)PedHash.Michael)) protagonist = "Michael";
                 else if (modelHash == unchecked((int)PedHash.Franklin)) protagonist = "Franklin";
                 else if (modelHash == unchecked((int)PedHash.Trevor)) protagonist = "Trevor";
 
-                string zoneName = World.GetZoneLocalizedName(pos);
-                string streetName = World.GetStreetName(pos);
+                string zoneName = SafeZoneName(pos);
+                string streetName = SafeStreetName(pos);
                 bool isMissionActive = Game.IsMissionActive;
                 string activeMissionScript = "freeroam";
-                foreach (string scriptName in KnownMissionScripts)
+                try
                 {
-                    int runningCount = Function.Call<int>(
-                        Hash.GET_NUMBER_OF_THREADS_RUNNING_THE_SCRIPT_WITH_THIS_HASH,
-                        unchecked((int)Game.GenerateHash(scriptName)));
-                    if (runningCount > 0)
+                    foreach (string scriptName in KnownMissionScripts)
                     {
-                        activeMissionScript = scriptName;
-                        break;
+                        int runningCount = Function.Call<int>(
+                            Hash.GET_NUMBER_OF_THREADS_RUNNING_THE_SCRIPT_WITH_THIS_HASH,
+                            unchecked((int)Game.GenerateHash(scriptName)));
+                        if (runningCount > 0)
+                        {
+                            activeMissionScript = scriptName;
+                            break;
+                        }
                     }
                 }
-
-                string objectivesJson = GetActiveObjectiveBlipsJson(pos);
-                string vehicleInfo = "On Foot";
-                if (playerPed.IsInVehicle())
+                catch (Exception)
                 {
-                    Vehicle veh = playerPed.CurrentVehicle;
-                    if (veh != null && veh.Exists())
-                        vehicleInfo = string.Format(CultureInfo.InvariantCulture, "{0} (HP: {1}/{2})", veh.LocalizedName, veh.Health, veh.MaxHealth);
+                }
+
+                string objectivesJson = "[]";
+                try { objectivesJson = GetActiveObjectiveBlipsJson(pos); }
+                catch (Exception ex) { LogModError("GetActiveObjectiveBlipsJson", ex); }
+
+                string vehicleInfo = "On Foot";
+                int tyresBurstCount = 0;
+                List<string> burstWheelIds = new List<string>();
+                string engineHealthJson = "null";
+                string isVehOnFireJson = "null";
+                string isVehUpsideDownJson = "null";
+                if (inVeh && currentVeh != null && currentVeh.Exists())
+                {
+                    try
+                    {
+                        string vehName = "Vehicle";
+                        try { vehName = currentVeh.LocalizedName ?? "Vehicle"; }
+                        catch (Exception) { }
+                        vehicleInfo = string.Format(CultureInfo.InvariantCulture, "{0} (HP: {1}/{2})", vehName, currentVeh.Health, currentVeh.MaxHealth);
+                        try { engineHealthJson = string.Format(CultureInfo.InvariantCulture, "{0:F1}", currentVeh.EngineHealth); }
+                        catch (Exception) { }
+                        try { isVehOnFireJson = currentVeh.IsOnFire ? "true" : "false"; }
+                        catch (Exception) { }
+                        try { isVehUpsideDownJson = currentVeh.IsUpsideDown ? "true" : "false"; }
+                        catch (Exception) { }
+                        for (int wheelId = 0; wheelId <= 5; wheelId++)
+                        {
+                            try
+                            {
+                                if (Function.Call<bool>(Hash.IS_VEHICLE_TYRE_BURST, currentVeh, wheelId, false))
+                                {
+                                    tyresBurstCount++;
+                                    burstWheelIds.Add(wheelId.ToString(CultureInfo.InvariantCulture));
+                                }
+                            }
+                            catch (Exception)
+                            {
+                            }
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        LogModError("VehicleInspect", ex);
+                    }
+                }
+                string burstWheelIdsJson = "[" + string.Join(",", burstWheelIds.ToArray()) + "]";
+                string isDeadJson = playerPed.IsDead ? "true" : "false";
+                int wantedLevel = SafeWantedLevel();
+                bool starsFlashing = wantedLevel > 0 && Function.Call<bool>(Hash.ARE_PLAYER_STARS_GREYED_OUT, Game.Player);
+                bool inPoliceSight = wantedLevel > 0 && !starsFlashing;
+                bool anyTyreBurst = tyresBurstCount > 0;
+                string nearbyPoliceJson = "[]";
+                if (wantedLevel > 0)
+                {
+                    try { nearbyPoliceJson = GetNearbyPoliceJson(playerPed); }
+                    catch (Exception ex) { LogModError("GetNearbyPoliceJson", ex); }
                 }
 
                 string json = string.Format(
@@ -126,23 +283,41 @@ namespace GTAVCopilotTelemetry
                     "  \"is_mission_active\": {2},\n" +
                     "  \"active_mission_script\": \"{3}\",\n" +
                     "  \"location\": {{\n" +
-                    "    \"x\": {4:F2},\n    \"y\": {5:F2},\n    \"z\": {6:F2},\n    \"heading\": {7:F1},\n" +
+                    "    \"x\": {4:F2},\n    \"y\": {5:F2},\n    \"z\": {6:F2},\n    \"heading\": {7:F1},\n    \"speed_mps\": {18:F2},\n" +
                     "    \"zone_name\": \"{8}\",\n    \"street_name\": \"{9}\"\n  }},\n" +
                     "  \"player_status\": {{\n    \"hp\": {10},\n    \"max_hp\": {11},\n" +
-                    "    \"armor\": {12},\n    \"wanted_level\": {13},\n    \"money\": {14},\n" +
-                    "    \"current_weapon\": \"{15}\",\n    \"vehicle\": \"{16}\"\n  }},\n" +
+                    "    \"armor\": {12},\n    \"wanted_level\": {13},\n    \"is_dead\": {30},\n" +
+                    "    \"stars_flashing\": {19},\n    \"in_police_sight\": {20},\n" +
+                    "    \"any_tyre_burst\": {21},\n    \"tyres_burst_count\": {22},\n    \"burst_wheel_ids\": {26},\n" +
+                    "    \"engine_health\": {27},\n    \"is_vehicle_on_fire\": {28},\n    \"is_vehicle_upside_down\": {29},\n" +
+                    "    \"gps_turn\": {23},\n    \"gps_dist_m\": {24:F1},\n" +
+                    "    \"money\": {14},\n    \"current_weapon\": \"{15}\",\n    \"vehicle\": \"{16}\"\n  }},\n" +
+                    "  \"nearby_police\": {25},\n" +
                     "  \"active_objectives\": {17}\n}}",
                     DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), EscapeJson(protagonist),
                     isMissionActive ? "true" : "false", EscapeJson(activeMissionScript),
                     pos.X, pos.Y, pos.Z, heading, EscapeJson(zoneName), EscapeJson(streetName),
                     playerPed.Health - 100, playerPed.MaxHealth - 100, playerPed.Armor,
-                    Game.Player.WantedLevel, Game.Player.Money, playerPed.Weapons.Current.Hash.ToString(),
-                    EscapeJson(vehicleInfo), objectivesJson);
+                    wantedLevel, Game.Player.Money, EscapeJson(SafeWeaponName(playerPed)),
+                    EscapeJson(vehicleInfo), objectivesJson, speedMps,
+                    starsFlashing ? "true" : "false",
+                    inPoliceSight ? "true" : "false",
+                    anyTyreBurst ? "true" : "false",
+                    tyresBurstCount,
+                    _gpsDirection,
+                    _gpsDistM,
+                    nearbyPoliceJson,
+                    burstWheelIdsJson,
+                    engineHealthJson,
+                    isVehOnFireJson,
+                    isVehUpsideDownJson,
+                    isDeadJson);
 
                 WriteAtomic(_telemetryFilePath, json);
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LogModError("WriteTelemetry", ex);
             }
         }
 
@@ -151,7 +326,7 @@ namespace GTAVCopilotTelemetry
             List<string> blipEntries = new List<string>();
             foreach (Blip b in World.GetAllBlips())
             {
-                if (b == null || !b.Exists()) continue;
+                if (b == null || !b.Exists() || (_evasionBlip != null && b.Handle == _evasionBlip.Handle)) continue;
                 bool isMissionTarget = b.ShowRoute || b.IsFlashing || b.Color == BlipColor.Yellow ||
                                        b.Color == BlipColor.Red || b.Color == BlipColor.Blue || b.Color == BlipColor.Green;
                 if (isMissionTarget && b.Type != 4)
@@ -200,8 +375,9 @@ namespace GTAVCopilotTelemetry
                     { "exported_at", DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() }, { "pois", records }
                 }));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                LogModError("ExportStaticBlips", ex);
             }
         }
 
@@ -220,13 +396,60 @@ namespace GTAVCopilotTelemetry
             }
         }
 
+        private void ClearEvasionState()
+        {
+            _drawMarkers.Clear();
+            _notification = null;
+            _commandsExpireUtc = DateTime.MinValue;
+            _hasGpsTarget = false;
+            _gpsDirection = 0;
+            _gpsDistM = 0f;
+            _hudArrow = "";
+            _hudBearingDeg = null;
+            _hudText = "";
+            if (_evasionBlip != null && _evasionBlip.Exists())
+                _evasionBlip.Delete();
+            _evasionBlip = null;
+        }
+
+        private void UpdateGpsRouteAndDirections()
+        {
+            if (!_hasGpsTarget || SafeWantedLevel() <= 0)
+            {
+                if (_evasionBlip != null && _evasionBlip.Exists())
+                    _evasionBlip.Delete();
+                _evasionBlip = null;
+                _gpsDirection = 0;
+                _gpsDistM = 0f;
+                return;
+            }
+            if (_evasionBlip == null || !_evasionBlip.Exists())
+            {
+                _evasionBlip = World.CreateBlip(_gpsTarget);
+                _evasionBlip.Sprite = BlipSprite.Standard;
+                _evasionBlip.Color = BlipColor.Green;
+                _evasionBlip.Name = "Evasion Cover";
+                _evasionBlip.ShowRoute = true;
+            }
+            else if (_evasionBlip.Position.DistanceTo(_gpsTarget) > 3.0f)
+            {
+                _evasionBlip.Position = _gpsTarget;
+                _evasionBlip.ShowRoute = true;
+            }
+            OutputArgument outDir = new OutputArgument();
+            OutputArgument outUnk = new OutputArgument();
+            OutputArgument outDist = new OutputArgument();
+            Function.Call<int>((Hash)0xF90125F1F79ECDF8,
+                _gpsTarget.X, _gpsTarget.Y, _gpsTarget.Z, false, outDir, outUnk, outDist);
+            _gpsDirection = outDir.GetResult<int>();
+            _gpsDistM = Math.Max(0f, outDist.GetResult<float>());
+        }
+
         private void ReadCommands(DateTime now)
         {
             if (!File.Exists(_commandsFilePath))
             {
-                _drawMarkers.Clear();
-                _notification = null;
-                _commandsExpireUtc = DateTime.MinValue;
+                ClearEvasionState();
                 return;
             }
             try
@@ -237,9 +460,7 @@ namespace GTAVCopilotTelemetry
                 long expires = Convert.ToInt64(root.ContainsKey("expires_at") ? root["expires_at"] : 0, CultureInfo.InvariantCulture);
                 if (expires <= DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
                 {
-                    _drawMarkers.Clear();
-                    _notification = null;
-                    _commandsExpireUtc = DateTime.MinValue;
+                    ClearEvasionState();
                     return;
                 }
                 _commandsExpireUtc = DateTimeOffset.FromUnixTimeMilliseconds(expires).UtcDateTime;
@@ -255,22 +476,181 @@ namespace GTAVCopilotTelemetry
                             if (marker != null) _drawMarkers.Add(marker);
                         }
                 }
+                object gpsValue;
+                if (root.TryGetValue("gps_target", out gpsValue) && gpsValue is Dictionary<string, object>)
+                {
+                    Dictionary<string, object> gps = (Dictionary<string, object>)gpsValue;
+                    _gpsTarget = new Vector3(Number(gps, "x"), Number(gps, "y"), Number(gps, "z"));
+                    _hasGpsTarget = true;
+                }
+                else
+                {
+                    _hasGpsTarget = false;
+                }
+                UpdateGpsRouteAndDirections();
+
+                object bannerValue;
+                if (root.TryGetValue("hud_banner", out bannerValue) && bannerValue is Dictionary<string, object>)
+                {
+                    Dictionary<string, object> banner = (Dictionary<string, object>)bannerValue;
+                    _hudArrow = banner.ContainsKey("arrow") ? (banner["arrow"] as string ?? "") : "";
+                    _hudText = banner.ContainsKey("text") ? (banner["text"] as string ?? "") : "";
+                    object bearing;
+                    _hudBearingDeg = banner.TryGetValue("bearing_deg", out bearing) && bearing != null
+                        ? (float?)Convert.ToSingle(bearing, CultureInfo.InvariantCulture) : null;
+                    object[] cVals = banner.ContainsKey("color") ? banner["color"] as object[] : null;
+                    if (cVals != null && cVals.Length >= 4)
+                    {
+                        int[] rgba = Array.ConvertAll(cVals, v => Convert.ToInt32(v, CultureInfo.InvariantCulture));
+                        _hudColor = Color.FromArgb(Clamp(rgba[3]), Clamp(rgba[0]), Clamp(rgba[1]), Clamp(rgba[2]));
+                    }
+                }
+                else
+                {
+                    _hudArrow = "";
+                    _hudBearingDeg = null;
+                    _hudText = "";
+                }
+
                 string notification = root.ContainsKey("in_game_notification") ? root["in_game_notification"] as string : null;
                 if (!string.IsNullOrEmpty(notification) && notification != _notification)
                 {
-                    Screen.ShowSubtitle(notification, 5000);
+                    Screen.ShowSubtitle(notification, 3500);
                     _notification = notification;
                 }
             }
             catch (Exception)
             {
-                _drawMarkers.Clear();
+                ClearEvasionState();
             }
+        }
+
+        private string FormatHudTurnLabel()
+        {
+            if (_hudArrow == "HOLD" || _hudArrow == "BAIL" || !_hasGpsTarget || _gpsDirection <= 0)
+                return _hudText;
+            string turn;
+            switch (_gpsDirection)
+            {
+                case 1: turn = "<< 掉头"; break;
+                case 3:
+                case 4: turn = "<-- 左转"; break;
+                case 5:
+                case 6: turn = "右转 -->"; break;
+                default: turn = "^^^ 直行"; break;
+            }
+            string dist = (_gpsDistM >= 5f && _gpsDistM < 999f) ? string.Format(CultureInfo.InvariantCulture, " {0:F0}m", _gpsDistM) : "";
+            return string.IsNullOrEmpty(_hudText) ? (turn + dist) : (turn + dist + " | " + _hudText);
+        }
+
+        private string GetNearbyPoliceJson(Ped playerPed)
+        {
+            List<string> entries = new List<string>();
+            Vector3 playerPos = playerPed.Position;
+            Ped[] peds = World.GetNearbyPeds(playerPed, 160f);
+            foreach (Ped ped in peds)
+            {
+                if (ped == null || !ped.Exists() || !ped.IsAlive) continue;
+                int pedType = Function.Call<int>(Hash.GET_PED_TYPE, ped);
+                bool inPoliceVeh = Function.Call<bool>(Hash.IS_PED_IN_ANY_POLICE_VEHICLE, ped);
+                if (pedType != 6 && pedType != 27 && !inPoliceVeh) continue;
+
+                Entity tracker = ped.IsInVehicle() && ped.CurrentVehicle != null && ped.CurrentVehicle.Exists()
+                    ? (Entity)ped.CurrentVehicle
+                    : (Entity)ped;
+                Vector3 pos = tracker.Position;
+                Vector3 toPlayer = playerPos - pos;
+                float dist = toPlayer.Length();
+                if (dist > 170f) continue;
+
+                string kind = "officer";
+                if (ped.IsInHeli) kind = "helicopter";
+                else if (ped.IsInVehicle()) kind = "cruiser";
+
+                bool hasLos = Function.Call<bool>(Hash.HAS_ENTITY_CLEAR_LOS_TO_ENTITY, tracker, playerPed, 17);
+                float forwardDot = dist > 0.1f ? Vector3.Dot(tracker.ForwardVector, Vector3.Normalize(toPlayer)) : 1f;
+                bool sweepRisk = (dist <= 65f && hasLos) || (dist <= 85f && forwardDot >= 0.45f);
+
+                entries.Add(string.Format(
+                    CultureInfo.InvariantCulture,
+                    "{{\"kind\":\"{0}\",\"x\":{1:F1},\"y\":{2:F1},\"z\":{3:F1},\"dist\":{4:F1},\"in_sight\":{5},\"sweep_risk\":{6}}}",
+                    kind, pos.X, pos.Y, pos.Z, dist,
+                    hasLos ? "true" : "false",
+                    sweepRisk ? "true" : "false"));
+                if (entries.Count >= 12) break;
+            }
+            return "[" + string.Join(",", entries.ToArray()) + "]";
+        }
+
+        private float ResolveArrowHeadingDeg(Ped playerPed)
+        {
+            if (_hudBearingDeg.HasValue)
+                return _hudBearingDeg.Value - 90f;
+            if (_hasGpsTarget && _gpsDirection > 0)
+            {
+                switch (_gpsDirection)
+                {
+                    case 1: return 90f;    // U-turn / down
+                    case 3:
+                    case 4: return 180f;   // Left
+                    case 5:
+                    case 6: return 0f;     // Right
+                    default: return -90f;  // Straight / up
+                }
+            }
+            if (_hasGpsTarget)
+            {
+                Vector3 toTarget = _gpsTarget - playerPed.Position;
+                float targetYaw = (float)(Math.Atan2(toTarget.X, toTarget.Y) * 180.0 / Math.PI);
+                float delta = ((targetYaw + playerPed.Heading + 180f) % 360f + 360f) % 360f - 180f;
+                return delta - 90f;
+            }
+            return -90f;
         }
 
         private void DrawCommands(Ped playerPed)
         {
             if (DateTime.UtcNow > _commandsExpireUtc) return;
+            if (!playerPed.IsDead && SafeWantedLevel() > 0 && (!string.IsNullOrEmpty(_hudText) || _hasGpsTarget))
+            {
+                // Highway road-sign card on right side (larger icon + hold sign)
+                float boxX = 0.870f;
+                float boxY = 0.715f;
+                Function.Call(Hash.DRAW_RECT, boxX, boxY, 0.225f, 0.118f, 255, 255, 255, 230);
+                Function.Call(Hash.DRAW_RECT, boxX, boxY, 0.219f, 0.110f, 11, 78, 48, 235);
+                Function.Call(Hash.DRAW_RECT, boxX, boxY - 0.052f, 0.219f, 0.007f, _hudColor.R, _hudColor.G, _hudColor.B, 255);
+
+                if (_hudArrow == "HOLD")
+                {
+                    // Large graphical HOLD / pause road-sign icon
+                    Function.Call(Hash.DRAW_RECT, 0.798f, boxY, 0.044f, 0.078f, 0, 180, 110, 235);
+                    Function.Call(Hash.DRAW_RECT, 0.789f, boxY, 0.010f, 0.048f, 255, 255, 255, 255);
+                    Function.Call(Hash.DRAW_RECT, 0.807f, boxY, 0.010f, 0.048f, 255, 255, 255, 255);
+                }
+                else if (_hudArrow == "BAIL" || _hudArrow == "CAUTION")
+                {
+                    // Large red warning badge for tire burst / bail out
+                    Function.Call(Hash.DRAW_RECT, 0.798f, boxY, 0.044f, 0.078f, 210, 45, 45, 240);
+                    Function.Call(Hash.DRAW_RECT, 0.798f, boxY - 0.010f, 0.009f, 0.036f, 255, 255, 255, 255);
+                    Function.Call(Hash.DRAW_RECT, 0.798f, boxY + 0.020f, 0.009f, 0.012f, 255, 255, 255, 255);
+                }
+                else if (_hudArrow == "NAV" && (_hasGpsTarget || _hudBearingDeg.HasValue))
+                {
+                    if (!Function.Call<bool>(Hash.HAS_STREAMED_TEXTURE_DICT_LOADED, "commonmenu"))
+                        Function.Call(Hash.REQUEST_STREAMED_TEXTURE_DICT, "commonmenu", true);
+                    else
+                    {
+                        float arrowHeading = ResolveArrowHeadingDeg(playerPed);
+                        Function.Call(Hash.DRAW_SPRITE, "commonmenu", "arrowright", 0.798f, boxY, 0.054f, 0.088f, arrowHeading, 255, 255, 255, 255);
+                    }
+                }
+
+                string distStr = (_hasGpsTarget && !_hudBearingDeg.HasValue && _gpsDistM >= 5f && _gpsDistM < 999f)
+                    ? string.Format(CultureInfo.InvariantCulture, "{0:F0}m ", _gpsDistM)
+                    : "";
+                string signText = string.IsNullOrEmpty(_hudText) ? distStr : (distStr + _hudText);
+                new TextElement(signText, new PointF(1148f, 500f), 0.45f, Color.White, GTA.UI.Font.ChaletLondon, Alignment.Center, true, false).Draw();
+            }
             Vector3 playerPos = playerPed.Position;
             foreach (Dictionary<string, object> marker in _drawMarkers)
             {
@@ -284,7 +664,7 @@ namespace GTAVCopilotTelemetry
                     Color color = rgba != null && rgba.Length >= 4
                         ? Color.FromArgb(Clamp(rgba[3]), Clamp(rgba[0]), Clamp(rgba[1]), Clamp(rgba[2]))
                         : Color.FromArgb(180, 0, 255, 200);
-                    World.DrawMarker(MarkerType.VerticalCylinder, target + new Vector3(0f, 0f, 1.5f),
+                    World.DrawMarker(MarkerType.Cylinder, target + new Vector3(0f, 0f, 1.5f),
                         new Vector3(0f, 0f, 0f), new Vector3(0f, 0f, 0f), new Vector3(1.2f, 1.2f, 3f),
                         color, false, true, false, null, null, false);
                     object drawLine;
@@ -310,10 +690,46 @@ namespace GTAVCopilotTelemetry
 
         private static void WriteAtomic(string path, string contents)
         {
-            string tempFile = path + ".tmp";
-            File.WriteAllText(tempFile, contents, new UTF8Encoding(false));
-            if (File.Exists(path)) File.Replace(tempFile, path, null);
-            else File.Move(tempFile, path);
+            string tempFile = path + ".tmp." + Guid.NewGuid().ToString("N");
+            byte[] bytes = new UTF8Encoding(false).GetBytes(contents);
+            try
+            {
+                File.WriteAllBytes(tempFile, bytes);
+                for (int attempt = 0; attempt < 3; attempt++)
+                {
+                    try
+                    {
+                        if (File.Exists(path))
+                        {
+                            File.Replace(tempFile, path, null);
+                        }
+                        else
+                        {
+                            File.Move(tempFile, path);
+                        }
+                        return;
+                    }
+                    catch (IOException)
+                    {
+                        if (attempt < 2) Thread.Sleep(5);
+                    }
+                    catch (UnauthorizedAccessException)
+                    {
+                        if (attempt < 2) Thread.Sleep(5);
+                    }
+                }
+                File.Copy(tempFile, path, true);
+            }
+            finally
+            {
+                try
+                {
+                    if (File.Exists(tempFile)) File.Delete(tempFile);
+                }
+                catch (Exception)
+                {
+                }
+            }
         }
 
         private string EscapeJson(string input)

@@ -28,5 +28,6 @@ venv/
 *.log
 *.bak
 *.orig
+.runtime/
 .DS_Store
 Thumbs.db
