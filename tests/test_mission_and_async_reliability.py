@@ -13,7 +13,7 @@ sys.path.insert(0, str(COPILOT_ROOT / "copilot_app"))
 
 from async_guide import AsyncGuideController  # noqa: E402
 from capture_and_telemetry import CaptureResult  # noqa: E402
-from data_kb.rag_retriever import get_mission_guide_for_api, get_tactical_context  # noqa: E402
+from data_kb.rag_retriever import get_mission_guide_for_api, get_tactical_context, sanitize_mission_steps  # noqa: E402
 from mission_guidance import MissionCoordinator  # noqa: E402
 
 
@@ -66,6 +66,23 @@ def _mission_frame(
 
 
 class TestKnowledgeBaseAndStageGuidance(unittest.TestCase):
+    def test_complications_entry_route_is_retrieved_by_live_script_and_chinese_titles(self) -> None:
+        for script, question in (
+            ("armenian3", "怎么进去房子？"),
+            ("", "节外生枝怎么进屋？"),
+            ("", "錯綜複雜怎麼翻窗？"),
+        ):
+            with self.subTest(script=script, question=question):
+                guide = get_mission_guide_for_api(script, question)
+                self.assertEqual(guide["mission_key"], "armenian3")
+                self.assertEqual(guide["requested_section"], "entry_route")
+                self.assertIn("皮卡", guide["entry_route"]["inside_yard"])
+                self.assertIn("窗户", guide["entry_route"]["inside_yard"])
+                self.assertIn("金牌", guide["entry_route"]["optional_gold"])
+        live = get_mission_guide_for_api("armenian3")
+        self.assertEqual(live["selected_by"], "telemetry")
+        self.assertIn("entry_route", live)
+
     def test_imported_walkthrough_lookup_by_script_or_player_question(self) -> None:
         live = get_mission_guide_for_api("armenian2")
         self.assertEqual(live["selected_by"], "telemetry")
@@ -86,16 +103,19 @@ class TestKnowledgeBaseAndStageGuidance(unittest.TestCase):
         self.assertIsInstance(ctx_fbi4["mission"], dict)
         self.assertIsInstance(ctx_fbi4["nearby_pois"], list)
 
-        # Wiki <gallery> garbage in trevor1 / fbi5a must NOT count as valid steps or hide knowledge_gap
+        # Discard the malformed wiki entry and count the separately imported walkthrough.
         ctx_trevor1 = get_tactical_context({"active_mission_script": "trevor1"})
-        self.assertEqual(ctx_trevor1["clean_steps"], [])
-        self.assertTrue(ctx_trevor1["knowledge_gap"])
+        self.assertEqual(sanitize_mission_steps(ctx_trevor1["mission"]), [])
+        self.assertGreaterEqual(ctx_trevor1["audit"]["effective_step_count"], 3)
+        self.assertFalse(ctx_trevor1["knowledge_gap"])
 
-        # Truncated stub steps in father_son ("family1") must be filtered out
+        # Father/Son retains all eight imported steps when its wiki version has only stubs.
         ctx_family1 = get_tactical_context({"active_mission_script": "family1"})
         self.assertEqual(ctx_family1["resolved_catalog_key"], "father_son")
-        self.assertEqual(ctx_family1["clean_steps"], [])
-        self.assertTrue(ctx_family1["knowledge_gap"])
+        self.assertEqual(ctx_family1["audit"]["clean_step_count"], 0)
+        self.assertEqual(len(ctx_family1["clean_steps"]), 8)
+        self.assertFalse(ctx_family1["knowledge_gap"])
+        self.assertEqual(get_mission_guide_for_api(question="与其父其子怎么过？")["mission_key"], "father_son")
 
         # Unmapped script tonya1 honestly reports missing_data & knowledge_gap=True
         ctx_tonya1 = get_tactical_context({"active_mission_script": "tonya1"})

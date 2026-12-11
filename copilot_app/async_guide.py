@@ -57,6 +57,7 @@ class AsyncEvent:
     requested_tier: HintLevel = "direction"
     used_screen: bool = False
     screen_note: str | None = None
+    guide_note: str | None = None
 
 
 def build_local_bundle(
@@ -395,9 +396,16 @@ class AsyncGuideController:
                     answer = "".join(chunks)
                     if not answer.strip():
                         raise RuntimeError("模型未返回回复")
+                    guide = context_payload.get("mission_guide") or {}
+                    guide_note = None
+                    if guide.get("mission_name") and (guide.get("walkthrough") or guide.get("steps")):
+                        if guide.get("selected_by") == "last_telemetry":
+                            guide_note = f"已加载候选攻略：{guide['mission_name']}（上次遥测，需结合当前画面确认）"
+                        else:
+                            guide_note = f"已加载攻略：{guide['mission_name']}"
                     self.events.put(AsyncEvent(
                         "answer_done", req_epoch, req_id, message=answer, question=player_question,
-                        requested_tier=requested_tier, used_screen=used_screen, screen_note=screen_note,
+                        requested_tier=requested_tier, used_screen=used_screen, screen_note=screen_note, guide_note=guide_note,
                     ))
                     return
 

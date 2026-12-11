@@ -379,6 +379,42 @@ class TestOverlayLifecycleAndQuestionPopup(unittest.TestCase):
             finally:
                 ov.close()
 
+    def test_screen_analysis_sends_last_mission_as_candidate_when_telemetry_stalls(self) -> None:
+        from async_guide import AsyncGuideController
+        from capture_and_telemetry import CaptureResult
+
+        def answer(prompt, context, image, **kwargs):
+            self.assertFalse(context["telemetry_current"])
+            self.assertNotIn("telemetry", context)
+            guide = context["mission_guide"]
+            self.assertEqual(guide["mission_key"], "father_son")
+            self.assertEqual(guide["selected_by"], "last_telemetry")
+            self.assertEqual(guide["telemetry_age_seconds"], 12.0)
+            self.assertEqual(len(guide["walkthrough"]["steps"]), 8)
+            yield "当前任务：对照游艇目标确认进度。"
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ov = Overlay(settings_path=Path(tmpdir) / "settings.json", enable_windows_hooks=False)
+            try:
+                ov.async_guide = AsyncGuideController(
+                    answer_streamer=answer,
+                    screen_capturer=lambda: CaptureResult(ok=True, image_base64="ZmFrZQ==", width=960, height=540),
+                    is_configured_fn=lambda: True,
+                )
+                trigger = ov.async_guide.trigger_question_or_analyze
+                data = {"active_mission_script": "family1", "is_mission_active": True}
+                with (
+                    patch("overlay_copilot.read_telemetry_with_meta", return_value=(data, 12.0, "stale")),
+                    patch.object(ov.async_guide, "trigger_question_or_analyze", side_effect=lambda *a, **kw: trigger(*a, **kw, spawn_thread=False)),
+                ):
+                    ov.request_analysis()
+                    ov._poll_ui_events()
+                text = ov.advice.get("1.0", "end-1c")
+                self.assertIn("当前任务：对照游艇目标确认进度。", text)
+                self.assertIn("已加载候选攻略：Father/Son", text)
+            finally:
+                ov.close()
+
     def test_one_star_switches_to_live_navigation_and_clear_restores_analysis(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             ov = Overlay(settings_path=Path(tmpdir) / "settings.json", enable_windows_hooks=False)

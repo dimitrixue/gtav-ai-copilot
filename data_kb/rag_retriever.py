@@ -103,7 +103,6 @@ SPECIFIC_STAGE_STRATEGY_KEYS: set[str] = {
     "prologue1",
     "armenian1",
     "armenian2",
-    "armenian3",
     "lester1",
     "jewelry_setup1",
     "jewelry_heist",
@@ -119,6 +118,17 @@ SPECIFIC_STAGE_STRATEGY_KEYS: set[str] = {
 
 _TRUNCATED_ENDING_RE = re.compile(r"(?:\b(?:the|to|a|an|in|on|at|with|for|of|from)\s*[-.]?\s*$|\s\.\s*-\s*$)", re.IGNORECASE)
 _CACHE: dict[str, dict[str, Any]] = {}
+_COMPLICATIONS_TITLE = "节外生枝（Complications）"
+_COMPLICATIONS_ENTRY = re.compile(
+    r"进(?:屋|门)|进(?:入|去)?[^。？！?]{0,8}(?:房子|房间|房屋|别墅|豪宅|麦克家|屋里|窗户)|翻窗|开着的窗|二楼窗|爬[^。？！?]{0,8}屋顶"
+    r"|\b(?:get (?:inside|into)|enter) (?:the |michael.s )?(?:house|mansion)\b|\b(?:climb|open)\b[^.?!]{0,30}\bwindow\b",
+    re.IGNORECASE,
+)
+_MISSION_QUERY_ALIASES = {
+    "prologue1": ("序幕", "序章"),
+    "armenian3": ("节外生枝", "節外生枝", "错综复杂", "錯綜複雜"),
+    "father_son": ("有其父必有其子", "其父其子", "父与子", "父與子"),
+}
 
 
 def _load_json(name: str) -> dict[str, Any]:
@@ -178,8 +188,7 @@ def _named_mission_key(question: str, catalog: dict, walkthroughs: dict) -> str 
         entry = catalog.get(key, {})
         walkthrough = walkthroughs.get(key, {})
         titles = [key, entry.get("title_en"), entry.get("title_zh"), entry.get("name"), walkthrough.get("name")]
-        if key == "prologue1":
-            titles.extend(("序幕", "序章"))
+        titles.extend(_MISSION_QUERY_ALIASES.get(key, ()))
         for title in titles:
             if not title:
                 continue
@@ -211,7 +220,7 @@ def get_mission_guide_for_api(mission_id: str = "", question: str = "") -> dict[
     walkthrough = walkthroughs.get(key)
     result: dict[str, Any] = {
         "mission_key": key,
-        "mission_name": entry.get("title_en") or (walkthrough or {}).get("name") or key,
+        "mission_name": _COMPLICATIONS_TITLE if key == "armenian3" else entry.get("title_en") or (walkthrough or {}).get("name") or key,
         "selected_by": "player_question" if named else "telemetry",
         "steps": sanitize_mission_steps(entry),
         "source": entry.get("source"),
@@ -223,6 +232,15 @@ def get_mission_guide_for_api(mission_id: str = "", question: str = "") -> dict[
         for route in walkthrough.get("approaches", {}).values():
             prerequisite_ids.update(route.get("prereq", []))
         result["walkthrough"] = walkthrough
+        if key == "armenian3":
+            result["entry_route"] = {
+                "outside_property": "从车道门旁的矮墙进入院子。",
+                "inside_yard": "绕到房子侧面，找停在低屋檐旁的园丁皮卡。爬上皮卡，再爬到低屋顶，从二楼敞开的浴室窗户进去。",
+                "landmark_check": "普通车顶和高树篱并不能确定是入口。屋外无法确认入口时，先下车找车道门旁矮墙。找到紧贴低屋檐的园丁皮卡后才走翻窗路线。",
+                "optional_gold": "从背后潜行击晕园丁是金牌目标，进屋也可以绕开他。",
+            }
+            if _COMPLICATIONS_ENTRY.search(question):
+                result["requested_section"] = "entry_route"
         result["controls_pc"] = {
             key: value for key, value in imported.get("controls_pc", {}).items()
             if key in control_ids and not value.casefold().startswith("unverified")
@@ -271,6 +289,15 @@ def sanitize_mission_steps(record: dict[str, Any]) -> list[dict[str, Any]]:
     return clean
 
 
+def _imported_mission_steps(catalog_key: str) -> list[dict[str, Any]]:
+    walkthrough = _load_json("story_walkthroughs.json").get("missions", {}).get(catalog_key, {})
+    return [
+        {"stage": index, "title": step["objective"], "action": step["action"]}
+        for index, step in enumerate(walkthrough.get("steps", []), 1)
+        if step.get("objective") and step.get("action") and step.get("completion")
+    ]
+
+
 def audit_mission_record(catalog_key: str | None, record: dict[str, Any] | None) -> dict[str, Any]:
     """Audit a mission KB record honestly and determine its coverage tier & knowledge_gap flag."""
     if not catalog_key or not isinstance(record, dict) or not record:
@@ -279,6 +306,7 @@ def audit_mission_record(catalog_key: str | None, record: dict[str, Any] | None)
             "coverage_tier": "missing_data",
             "knowledge_gap": True,
             "clean_step_count": 0,
+            "effective_step_count": 0,
             "raw_step_count": 0,
             "stub_step_count": 0,
             "garbage_step_count": 0,
@@ -305,13 +333,14 @@ def audit_mission_record(catalog_key: str | None, record: dict[str, Any] | None)
     has_gold = bool(record.get("gold_medal_requirements") or record.get("gold_medal_criteria"))
     has_stock = bool(record.get("stock_guide"))
     has_tips = bool(record.get("key_tips"))
+    effective_step_count = clean_count or len(_imported_mission_steps(catalog_key))
 
     if catalog_key in SPECIFIC_STAGE_STRATEGY_KEYS:
         tier = "specific_stage_strategy"
-        gap = clean_count < 2 and not has_stock
-    elif clean_count >= 2 or (clean_count >= 1 and (has_desc or has_gold or has_tips)):
+        gap = effective_step_count < 2 and not has_stock
+    elif effective_step_count >= 2 or (effective_step_count >= 1 and (has_desc or has_gold or has_tips)):
         tier = "generic_stage_strategy"
-        gap = clean_count < 3
+        gap = effective_step_count < 3
     elif has_gold or has_stock or stub_count > 0:
         tier = "screen_or_player_needed"
         gap = True
@@ -324,6 +353,7 @@ def audit_mission_record(catalog_key: str | None, record: dict[str, Any] | None)
         "coverage_tier": tier,
         "knowledge_gap": gap,
         "clean_step_count": clean_count,
+        "effective_step_count": effective_step_count,
         "raw_step_count": len(raw_steps),
         "stub_step_count": stub_count,
         "garbage_step_count": garbage_count,
@@ -344,8 +374,12 @@ def get_tactical_context(telemetry: dict) -> dict:
     mission = missions.get(resolved_key, {}) if resolved_key else {}
     if not isinstance(mission, dict):
         mission = {}
+    if resolved_key == "armenian3":
+        mission = {**mission, "title_zh": _COMPLICATIONS_TITLE}
 
     clean_steps = sanitize_mission_steps(mission) if mission else []
+    if not clean_steps and resolved_key:
+        clean_steps = _imported_mission_steps(resolved_key)
     audit = audit_mission_record(resolved_key, mission)
 
     location = (telemetry or {}).get("location") or {}

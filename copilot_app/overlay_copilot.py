@@ -1301,8 +1301,9 @@ class Overlay:
                 self._current_tier = ev.requested_tier
                 if ev.used_screen and not ev.question:
                     self.mission_coordinator.set_visual_summary(ev.message[:160])
-                if ev.screen_note:
-                    self.set_advice(f"\n\n[{ev.screen_note}]", append=True)
+                notes = "\n".join(f"[{note}]" for note in (ev.guide_note, ev.screen_note) if note)
+                if notes:
+                    self.set_advice(f"\n\n{notes}", append=True)
                 self._update_tier_header()
             elif ev.kind == "bundle_ready" and ev.bundle is not None:
                 tier = ev.requested_tier
@@ -1379,7 +1380,7 @@ class Overlay:
             return {"missions": {}}
 
     def tactical_context(self, question: str = "", *, coordinated: CoordinatedGuidance | None = None) -> dict:
-        data, _age, status = read_telemetry_with_meta()
+        data, age, status = read_telemetry_with_meta()
         fresh = data if status == "fresh" else {}
         context: dict[str, Any] = {"telemetry_current": bool(fresh)}
         if fresh:
@@ -1388,9 +1389,16 @@ class Overlay:
                 for key in ("protagonist", "is_mission_active", "active_mission_script", "location", "active_objectives")
                 if key in fresh
             }
-        mission_id = str(fresh.get("active_mission_script") or "")
+        last_mission = data if status == "stale" and data.get("is_mission_active") is True else {}
+        mission_id = str((fresh or last_mission).get("active_mission_script") or "")
         guide = get_mission_guide_for_api(mission_id, question)
+        if self.mission_coordinator.player_correction and (not guide or guide["selected_by"] != "player_question"):
+            corrected_guide = get_mission_guide_for_api(question=self.mission_coordinator.player_correction)
+            if corrected_guide:
+                guide = {**corrected_guide, "selected_by": "player_correction"}
         if guide:
+            if not fresh and guide["selected_by"] == "telemetry":
+                guide = {**guide, "selected_by": "last_telemetry", "telemetry_age_seconds": age}
             context["mission_guide"] = guide
         constraints = coordinated.mission.constraints if coordinated else None
         norm = normalize_telemetry(fresh) if fresh else None
