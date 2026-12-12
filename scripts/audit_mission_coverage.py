@@ -15,7 +15,10 @@ if str(COPILOT_ROOT) not in sys.path:
     sys.path.insert(0, str(COPILOT_ROOT))
 
 from data_kb.rag_retriever import (  # noqa: E402
+    SCRIPT_TO_APPROACH,
     audit_mission_record,
+    get_mission_guide_for_api,
+    story_knowledge,
     resolve_catalog_key,
 )
 
@@ -51,10 +54,20 @@ def build_coverage_report() -> dict:
 
     cs_entries: list[dict] = []
     cs_tier_counts: Counter[str] = Counter()
+    story = story_knowledge()["missions"]
+    story_entries = [row for row in kb_entries if row["kind"] == "story"]
+    story_alias_misses = []
+    for row in story_entries:
+        key = row["catalog_key"]
+        for title in (missions[key]["title_zh"], missions[key]["title_zh_hant"]):
+            guide = get_mission_guide_for_api(question=title)
+            if not guide or guide["mission_key"] != key:
+                story_alias_misses.append((key, title))
+
     for sid in cs_scripts:
         ckey = resolve_catalog_key(sid, missions)
         rec = missions.get(ckey) if ckey else None
-        audit = audit_mission_record(ckey, rec)
+        audit = audit_mission_record(ckey, rec, approach=SCRIPT_TO_APPROACH.get(sid.lower()))
         cs_tier_counts[audit["coverage_tier"]] += 1
         cs_entries.append(
             {
@@ -66,6 +79,11 @@ def build_coverage_report() -> dict:
         )
 
     return {
+        "story_total": len(story_entries),
+        "story_structured_total": sum(row["catalog_key"] in story for row in story_entries),
+        "story_alias_misses": story_alias_misses,
+        "story_zero_steps": [row["catalog_key"] for row in story_entries if not row["effective_step_count"]],
+        "cs_zero_steps": [row["script_id"] for row in cs_entries if not row["effective_step_count"]],
         "missions_kb_total": len(missions),
         "missions_kb_tier_counts": dict(kb_tier_counts),
         "cs_scripts_total": len(cs_scripts),
@@ -83,9 +101,11 @@ def main() -> int:
     args = parser.parse_args()
 
     report = build_coverage_report()
+    failed = bool(report["story_total"] != 73 or report["story_structured_total"] != 73
+                  or report["story_alias_misses"] or report["story_zero_steps"] or report["cs_zero_steps"])
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
-        return 0
+        return int(failed)
 
     print("=== GTA V 任务知识库实际覆盖清单 ===")
     print(f"missions_kb.json 目录总数: {report['missions_kb_total']}")
@@ -109,7 +129,11 @@ def main() -> int:
         items = [e["script_id"] for e in report["cs_entries"] if e["coverage_tier"] == tier]
         preview = ", ".join(items[:10]) + (" ..." if len(items) > 10 else "")
         print(f"  - {label}: {cnt} ({preview})")
-    return 0
+    print(f"主线结构化覆盖: {report['story_structured_total']}/{report['story_total']}")
+    print(f"主线简繁标题检索缺失: {report['story_alias_misses']}")
+    print(f"主线零步缺口: {report['story_zero_steps']}")
+    print(f"监控脚本零步缺口: {report['cs_zero_steps']}")
+    return int(failed)
 
 
 if __name__ == "__main__":

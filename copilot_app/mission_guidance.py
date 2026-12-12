@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import math
+import re
+import time
 import sys
 from pathlib import Path
 from typing import Any, Literal
@@ -27,7 +29,10 @@ _COPILOT_ROOT = Path(__file__).resolve().parent.parent
 if str(_COPILOT_ROOT) not in sys.path:
     sys.path.insert(0, str(_COPILOT_ROOT))
 
-from data_kb.rag_retriever import get_tactical_context  # noqa: E402
+from data_kb.rag_retriever import (
+    ASSASSINATION_KEYS, ENDING_KEYS, get_tactical_context, mission_brief,
+    normalize_mission_name, resolve_catalog_key, story_knowledge,
+)  # noqa: E402
 
 
 MissionPhase = Literal[
@@ -101,6 +106,10 @@ class StageGuidance:
     coverage_tier: str = "missing_data"
     knowledge_gap: bool = True
     reset_occurred: bool = False
+    stage_id: str | None = None
+    briefing: str = ""
+    chapter: int | None = None
+    stage_detail: str = ""
 
 
 @dataclass
@@ -354,13 +363,7 @@ def _infer_mission_specific_details(
                 },
             )
 
-    if catalog_key in ("assassin_bus", "assassin_valet", "the_multi_target_assassination", "the_vice_assassination", "the_construction_assassination"):
-        stock_note = ""
-        stock_guide = mission_rec.get("stock_guide") or []
-        if isinstance(stock_guide, list) and stock_guide:
-            first = stock_guide[0]
-            if isinstance(first, dict):
-                stock_note = f"（股票提示：{first.get('timing', '')} - {first.get('action', '')}）"
+    if catalog_key in ASSASSINATION_KEYS:
         if (norm.wanted_level or 0) > 0:
             return (
                 "lose_wanted",
@@ -379,7 +382,7 @@ def _infer_mission_specific_details(
         return (
             "travel_to_target",
             "pending_confirmation",
-            f"{mission_rec.get('title_zh') or mission_rec.get('name')} · 暗杀准备/接近{stock_note}",
+            f"{mission_rec.get('title_zh') or mission_rec.get('name')} · 暗杀准备/接近",
             {
                 "goal": "靠近暗杀目标区域，待确认条件后精准击杀目标",
                 "action": "先按黄点/目标标记接近任务区并留意底部提示，切勿在未触发目标前提前打草惊蛇。",
@@ -394,11 +397,89 @@ def _infer_mission_specific_details(
     return None
 
 
-def _infer_generic_stage(
+def _concise_action(text: str) -> str:
+    first = re.split(r"[。！？\n]", text, maxsplit=1)[0].strip().rstrip("，、；：")
+    if len(first) < 45:
+        return first + "。"
+    split_at = max(first.rfind(separator, 0, 44) for separator in ("，", "；", " "))
+    if split_at >= 18:
+        return first[:split_at] + "。"
+    return first[:44] + "…"
+
+
+def _structured_stage(
+    catalog_key: str,
+    walkthrough: dict,
+    clean_steps: list[dict],
+    phase: MissionPhase,
+    cue: str,
+    *,
+    approach: str | None,
+) -> dict | None:
+    strategies = [] if walkthrough.get("approaches") else walkthrough.get("stages", [])
+    query = normalize_mission_name(cue)
+
+    def matches(text: str) -> bool:
+        normalized = normalize_mission_name(text)
+        return len(normalized) >= 2 and normalized in query
+
+    # Matching an actual on-screen goal takes precedence over a common phase such as driving.
+    explicit = [step for step in clean_steps if step.get("objective") and matches(step["objective"])]
+    hints = [stage for stage in strategies if any(matches(word) for word in stage["keywords"])]
+    phase_steps = [step for step in clean_steps if step.get("phase") == phase]
+    phase_strategies = [stage for stage in strategies if stage["phase"] == phase]
+    step = explicit[0] if len(explicit) == 1 else phase_steps[0] if len(phase_steps) == 1 and not hints else None
+    stage = hints[0] if len(hints) == 1 else phase_strategies[0] if len(phase_strategies) == 1 else None
+    card = next((card for card in story_knowledge().get("cards", [])
+                 if card["card_type"] == "mechanic" and catalog_key in card["mission_keys"]
+                 and (not card.get("approach") or card["approach"] == approach)
+                 and any(matches(tag) for tag in card["tags"])), None)
+    if not (step or stage):
+        if not card:
+            return None
+        return {
+            "goal": card.get("title") or card["tags"][0],
+            "action": card["hints"]["direction"],
+            "why": card["hints"]["approach"],
+            "op": "按当前目标的画面指示操作。",
+            "detail": card["hints"]["walkthrough"],
+            "done": "任务字幕更新。",
+            "avoid": [item["issue"] for item in walkthrough.get("fails", [])],
+            "reassess": ["任务字幕、目标标记或可用角色改变时重新判断"],
+            "confirmed": True,
+            "phase": "interaction_or_special",
+        }
+    if step and not re.search(r"[\u3400-\u9fff]", step["direction"]) and stage:
+        # Use the Chinese stage as the action while retaining confirmed step controls.
+        direction, action = stage["short_tip"], stage["detail"]
+    elif step:
+        direction, action = step["direction"], step["action"]
+    else:
+        direction, action = stage["short_tip"], stage["detail"]
+    # Prefer a matched jam fix or a mission-scoped card when the player describes a blocker.
+    fix = next((item["fix"] for item in walkthrough.get("stuck_fixes", [])
+                if any(matches(word) for word in item["symptom_keywords"])), "")
+    controls = story_knowledge().get("controls_pc", {})
+    buttons = [controls[binding] for binding in (step or {}).get("controls", []) if binding in controls]
+    warnings = [*(stage or {}).get("avoid", []), *(item["issue"] for item in walkthrough.get("fails", []))]
+    return {
+        "stage_id": step["id"] if step else f"{catalog_key}:{stage['stage_id']}",
+        "goal": stage["label"] if stage else step["objective"],
+        "action": card["hints"]["direction"] if card else direction,
+        "why": fix or (card["hints"]["approach"] if card else action),
+        "op": "；".join(buttons) or "按当前目标的画面指示操作。",
+        "detail": card["hints"]["walkthrough"] if card else action,
+        "done": (step or {}).get("completion") or "完成此目标并出现新任务指示。",
+        "avoid": warnings,
+        "reassess": ["任务字幕、目标标记或可用角色改变时重新判断"],
+        "confirmed": len(explicit) == 1 or len(hints) == 1,
+        "phase": (step or {}).get("phase") or (stage or {}).get("phase") or phase,
+    }
+
+
+def _infer_stage_from_telemetry(
     catalog_key: str | None,
     mission_rec: dict[str, Any],
-    clean_steps: list[dict[str, Any]],
-    coverage_tier: str,
     knowledge_gap: bool,
     norm: Any,
     raw_telemetry: dict[str, Any],
@@ -617,6 +698,34 @@ def _infer_generic_stage(
     )
 
 
+def _infer_generic_stage(
+    catalog_key: str | None,
+    mission_rec: dict[str, Any],
+    norm: Any,
+    raw_telemetry: dict[str, Any],
+    objectives: list[dict[str, Any]],
+    player_correction: str,
+    visual_hint: str,
+    kb_context: dict,
+) -> tuple[MissionPhase, Literal["confirmed", "pending_confirmation"], str, dict[str, Any]]:
+    baseline = _infer_stage_from_telemetry(
+        catalog_key, mission_rec, kb_context["knowledge_gap"], norm, raw_telemetry, objectives, player_correction,
+    )
+    if not catalog_key or not raw_telemetry.get("is_mission_active"):
+        return baseline
+    primary = _pick_primary_objective(objectives) or {}
+    cue = f"{player_correction} {visual_hint} {raw_telemetry.get('objective_text') or primary.get('name', '')}"
+    structured = _structured_stage(
+        catalog_key, kb_context["walkthrough"], kb_context["clean_steps"], baseline[0],
+        cue, approach=kb_context["approach"],
+    )
+    if not structured:
+        return baseline
+    title = mission_rec.get("title_zh") or catalog_key
+    confidence = "confirmed" if structured["confirmed"] else "pending_confirmation"
+    return structured["phase"], confidence, f"{title} · {structured['goal']}", structured
+
+
 class MissionCoordinator:
     """Tracks mission resets (death/retry/mission switch) and coordinates Mission + Evasion layers."""
 
@@ -627,22 +736,28 @@ class MissionCoordinator:
         self._last_pos: tuple[float, float, float] | None = None
         self._last_was_dead: bool = False
         self._last_hp: float | None = None
-        self._last_phase: str | None = None
+        self._last_stage: tuple[MissionPhase, str | None] | None = None
         self.context_epoch: int = 1
         self.player_correction: str = ""
+        self._correction_deadline = 0.0
         self.visual_summary: str = ""
         self.visual_summary_epoch: int = 0
+        self.story_chapter = 1
+        self.big_score_finished = False
 
     def set_player_correction(self, text: str) -> None:
         cleaned = text.strip()
+        self._correction_deadline = time.monotonic() + 300.0 if cleaned else 0.0
         if cleaned != self.player_correction:
             self.player_correction = cleaned
             self.context_epoch += 1
 
     def clear_player_correction(self) -> None:
-        if self.player_correction:
-            self.player_correction = ""
-            self.context_epoch += 1
+        self.set_player_correction("")
+
+    def expire_player_correction(self) -> None:
+        if self.player_correction and time.monotonic() >= self._correction_deadline:
+            self.clear_player_correction()
 
     def set_visual_summary(self, summary: str) -> None:
         self.visual_summary = summary.strip()
@@ -683,6 +798,7 @@ class MissionCoordinator:
         ):
             reason = "checkpoint_reload"
 
+        previously_observed = self._last_script is not None
         self._last_script = script
         self._last_is_mission = is_mission
         self._last_was_dead = is_dead_flag
@@ -692,8 +808,9 @@ class MissionCoordinator:
 
         if reason is not None:
             self.evasion_tracker.reset()
-            if reason.startswith("mission_switched") or reason in ("mission_ended_or_failed", "mission_started", "respawn_or_retry"):
+            if reason != "mission_started" or previously_observed:
                 self.player_correction = ""
+                self._correction_deadline = 0.0
                 self.visual_summary = ""
             self.context_epoch += 1
         return reason
@@ -708,12 +825,20 @@ class MissionCoordinator:
     ) -> CoordinatedGuidance:
         telem = raw_telemetry or {}
         norm = normalize_telemetry(telem, telemetry_stale=telemetry_stale)
-        reset_reason = self._detect_reset(telem, norm)
+        self.expire_player_correction()
+        reset_reason = self._detect_reset(telem, norm) if not telemetry_stale else None
 
-        kb_ctx = get_tactical_context(telem)
+        kb_ctx = get_tactical_context(telem, include_pois=False)
         catalog_key = kb_ctx.get("resolved_catalog_key")
         mission_rec = kb_ctx.get("mission") or {}
         clean_steps = kb_ctx.get("clean_steps") or []
+        walkthrough = kb_ctx["walkthrough"]
+        approach = kb_ctx["approach"]
+        if not telemetry_stale and telem.get("is_mission_active") is True and catalog_key:
+            if catalog_key in ENDING_KEYS:
+                self.big_score_finished = True
+            if walkthrough.get("chapter"):
+                self.story_chapter = max(self.story_chapter, walkthrough["chapter"])
         coverage_tier = str(kb_ctx.get("coverage_tier") or "missing_data")
         knowledge_gap = bool(kb_ctx.get("knowledge_gap", True))
         objectives = telem.get("active_objectives") if isinstance(telem.get("active_objectives"), list) else []
@@ -803,20 +928,54 @@ class MissionCoordinator:
             m_phase, m_conf, sub_label, fields = _infer_generic_stage(
                 catalog_key,
                 mission_rec,
-                clean_steps,
-                coverage_tier,
-                knowledge_gap,
                 norm,
                 telem,
                 objectives,
                 self.player_correction,
+                vis,
+                kb_ctx,
             )
 
-        if self._last_phase is not None and m_phase != self._last_phase:
+        stage = (m_phase, fields.get("stage_id"))
+        if self._last_stage is not None and stage != self._last_stage:
             self.context_epoch += 1
-        self._last_phase = m_phase
+        self._last_stage = stage
 
-        src_url = (mission_rec.get("source") or {}).get("url") if isinstance(mission_rec.get("source"), dict) else None
+        if catalog_key in ASSASSINATION_KEYS and telem.get("is_mission_active"):
+            stocks = walkthrough.get("stock_guide", [])
+            detail = [fields.get("detail") or fields["op"]]
+            detail.extend(f"{row['timing']}：{row['action']}" for row in stocks)
+            fields["detail"] = "\n".join(detail)
+        if catalog_key == "planning_the_big_score":
+            ending_card = next((card for card in story_knowledge().get("cards", [])
+                                if card["card_id"] == "ending_choice"), None)
+            if ending_card:
+                fields["detail"] = f"{fields.get('detail') or fields['op']}\n{ending_card['hints']['approach']}"
+        nearby_optional = resolve_catalog_key(str(telem.get("available_mission_script") or ""))
+        if not telemetry_stale and not telem.get("is_mission_active") and not self.big_score_finished:
+            if nearby_optional is None:
+                for objective in objectives:
+                    if not isinstance(objective, dict) or not isinstance(objective.get("distance_m"), (int, float)):
+                        continue
+                    if 0 <= objective["distance_m"] <= 45:
+                        name = normalize_mission_name(str(objective.get("name") or ""))
+                        nearby_optional = next((
+                            key for key in ASSASSINATION_KEYS
+                            if name and name in {
+                                normalize_mission_name(name) for name in (
+                                    story_knowledge()["missions"][key]["title_zh"],
+                                    story_knowledge()["missions"][key]["name"],
+                                    *story_knowledge()["missions"][key]["aliases"],
+                                )
+                            }
+                        ), None)
+                        if nearby_optional:
+                            break
+            if nearby_optional in ASSASSINATION_KEYS - {"assassin_valet"}:
+                fields = {**fields, "goal": "保留可选暗杀任务机会", "action": "先别接这项可选暗杀，等《大干一票》结算后再回来。"}
+        sources = walkthrough.get("approaches", {}).get(approach, walkthrough).get("sources", [])
+        src_url = " | ".join(sources) or ((mission_rec.get("source") or {}).get("url")
+                                          if isinstance(mission_rec.get("source"), dict) else None)
         ev_list: list[str] = [f"[遥测事实] 脚本={telem.get('active_mission_script')}, 载具={'在车内' if norm.in_vehicle else '步行'}, 通缉={norm.wanted_level or 0}星"]
         if catalog_key and mission_rec:
             ev_list.append(f"[知识库] 匹配条目={catalog_key}（覆盖分级={coverage_tier}，清洗有效步数={len(clean_steps)}）")
@@ -865,6 +1024,10 @@ class MissionCoordinator:
             coverage_tier=coverage_tier,
             knowledge_gap=knowledge_gap,
             reset_occurred=bool(reset_reason),
+            stage_id=fields.get("stage_id"),
+            stage_detail=fields.get("detail", ""),
+            briefing=mission_brief(catalog_key, approach) if catalog_key else "",
+            chapter=self.story_chapter,
         )
 
         evasion_g = self.evasion_tracker.update(
@@ -914,7 +1077,7 @@ class MissionCoordinator:
 
         conf_tag = " [阶段待确认]" if mission.stage_confidence == "pending_confirmation" else ""
         # L1: strictly ONE concise sentence for immediate action
-        l1 = f"{primary_action}"
+        l1 = _concise_action(primary_action)
 
         # L2: adds method, brief rationale, avoid & reassess conditions (no full guide dump)
         avoid_all = list(dict.fromkeys([*(mission.avoid if primary_source != "evasion" else []), *(evasion.avoid_actions if evasion.wanted_level > 0 else [])]))
@@ -936,7 +1099,7 @@ class MissionCoordinator:
         src_txt = mission.source_ref or (evasion.hud_hint.get("source_ref") if evasion.wanted_level > 0 else None) or "本地实时规则"
         l3_lines = [
             f"1. 当前目标：{mission.current_goal}",
-            f"2. 首要行动：{primary_action}",
+            f"2. 当前步骤：{mission.stage_detail or primary_action}",
             f"3. 操作与完成标志：{mission.operation_needed} → 完成标志：{mission.completion_check}",
         ]
         if evasion.wanted_level > 0 and primary_source == "mission":

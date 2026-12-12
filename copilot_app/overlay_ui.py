@@ -17,7 +17,7 @@ if __package__:
     from .overlay_copilot import (
         Overlay,
         bootstrap_local_venv_site_packages,
-        install_mss_if_needed,
+        load_capture_dependencies,
         load_local_env,
         log_runtime_error,
     )
@@ -26,7 +26,7 @@ else:
     from overlay_copilot import (
         Overlay,
         bootstrap_local_venv_site_packages,
-        install_mss_if_needed,
+        load_capture_dependencies,
         load_local_env,
         log_runtime_error,
     )
@@ -142,7 +142,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     try:
-        install_mss_if_needed()
+        load_capture_dependencies()
         app = Overlay(start_hidden=args.hidden, reset_position=args.reset_position)
         app.run()
     except Exception as exc:

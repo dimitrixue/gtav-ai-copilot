@@ -137,6 +137,7 @@ class CopilotSettings:
     screen_analyze: str = "F8"
     quick_ask: str = "F9"
     toggle_hud: str = "F10"
+    mission_brief: str = "Alt+H"
     enable_ingame_numpad1_analyze: bool = True
     enable_ingame_key2_ask: bool = True
     hud_x: int | None = None
@@ -146,7 +147,7 @@ class CopilotSettings:
 
     def validate_hotkeys(self) -> None:
         seen: dict[tuple[int, int], str] = {}
-        for action in ("progressive_guide", "screen_analyze", "quick_ask", "toggle_hud"):
+        for action in ("progressive_guide", "screen_analyze", "quick_ask", "toggle_hud", "mission_brief"):
             spec = str(getattr(self, action, "")).strip()
             mods, vk = parse_hotkey(spec)
             if (mods, vk) in seen:
@@ -166,7 +167,7 @@ def load_settings(path: Path | None = None) -> CopilotSettings:
         filtered = {k: raw[k] for k in defaults if k in raw}
         settings = CopilotSettings(**filtered)
         settings.hud_alpha = max(0.45, min(1.0, float(settings.hud_alpha)))
-        for action in ("progressive_guide", "screen_analyze", "quick_ask", "toggle_hud"):
+        for action in ("progressive_guide", "screen_analyze", "quick_ask", "toggle_hud", "mission_brief"):
             parse_hotkey(str(getattr(settings, action)))
         return settings
     except Exception:
@@ -356,6 +357,7 @@ class HotkeyDispatcher:
         "screen_analyze": 0x4702,
         "quick_ask": 0x4703,
         "toggle_hud": 0x4704,
+        "mission_brief": 0x4705,
     }
 
     def __init__(
@@ -526,9 +528,8 @@ class HotkeyDispatcher:
         action = self._registered_ids.get(int(hotkey_id))
         if action is None:
             return None
-        if action in ("progressive_guide", "screen_analyze", "quick_ask", "toggle_hud"):
-            if self._emit_deduped(action, now_mono=now_mono):
-                return action
+        if self._emit_deduped(action, now_mono=now_mono):
+            return action
         return None
 
     def poll_fallback_hotkeys(self, now_mono: float | None = None) -> list[str]:

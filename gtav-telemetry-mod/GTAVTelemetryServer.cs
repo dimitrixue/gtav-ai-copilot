@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -25,6 +25,12 @@ namespace GTAVCopilotTelemetry
         private DateTime _lastErrorLogUtc = DateTime.MinValue;
         private DateTime _commandsExpireUtc = DateTime.MinValue;
         private bool _staticPoisExported;
+        private bool _cutsceneActive;
+        private readonly bool _enableInGameHints =
+            Environment.GetEnvironmentVariable("GTAV_COPILOT_IN_GAME_HINTS") == "1";
+        private readonly object _outputLock = new object();
+        private readonly Dictionary<string, Action> _pendingOutput = new Dictionary<string, Action>();
+        private bool _stoppingOutput;
         private List<Dictionary<string, object>> _drawMarkers = new List<Dictionary<string, object>>();
         private string _notification;
         private Blip _evasionBlip;
@@ -40,22 +46,28 @@ namespace GTAVCopilotTelemetry
         private static readonly string[] KnownMissionScripts = new string[]
         {
             "prologue1", "armenian1", "armenian2", "armenian3",
+            "franklin0", "lamar1", "franklin1", "franklin2",
             "family1", "family2", "family3", "family4", "family5", "family6",
             "lester1", "jewelry_setup1", "jewelry_prep1a", "jewelry_prep1b", "jewelry_prep2a", "jewelry_heist",
-            "trevor1", "trevor2", "trevor3", "chinese1", "chinese2",
-            "fbi1", "fbi2", "fbi3", "fbi4_intro", "fbi4_prep1", "fbi4_prep2", "fbi4", "fbi5a",
+            "trevor1", "trevor2", "trevor3", "trevor4", "chinese1", "chinese2",
+            "fbi1", "fbi2", "fbi3", "fbi4_intro", "fbi4_prep1", "fbi4_prep2", "fbi4_prep3", "fbi4_prep4", "fbi4_prep5", "fbi4", "fbi5a",
             "docks_setup", "docks_prep1", "docks_prep2b", "docks_heista", "docks_heistb",
             "carsteal1", "carsteal2", "carsteal3", "carsteal4",
             "solomon1", "solomon2", "solomon3", "martin1", "exile1", "exile2", "exile3",
             "rural_bank_setup", "rural_bank_prep1", "rural_bank_heist",
             "Michael1", "Michael2", "Michael3", "Michael4",
-            "agency_heist1", "agency_heist2", "agency_heist3a", "agency_heist3b",
-            "finale_heist1", "finale_heist2_intro", "finale_heist_prepa", "finale_heist_prepb",
+            "agency_heist1", "agency_heist2", "agency_prep1", "agency_heist3a", "agency_heist3b",
+            "finale_heist1", "finale_heist2_intro", "finale_heist_prepa", "finale_heist_prepb", "finale_heist_prepc", "finale_heist_prepd",
             "finale_heist2a", "finale_heist2b", "finalea", "finaleb", "finalec1", "finalec2",
             "assassin_bus", "assassin_hooker", "assassin_multi", "assassin_rankup", "assassin_valet",
             "tonya1", "tonya2", "tonya3", "tonya4", "tonya5",
-            "hao1", "paparazzo1", "paparazzo2", "paparazzo3", "omega1", "omega2", "dreyfuss1"
+            "hao1", "paparazzo1", "paparazzo2", "paparazzo3", "omega1", "omega2", "dreyfuss1",
+            // Ambient setup scripts can coexist with the live mission. Check them last.
+            "fbi4_prep3amb", "agency_prep2amb", "finale_heist_prepeamb"
         };
+
+        private static readonly int[] KnownMissionHashes = Array.ConvertAll(
+            KnownMissionScripts, name => unchecked((int)Game.GenerateHash(name)));
 
         public GTAVTelemetryMod()
         {
@@ -65,6 +77,15 @@ namespace GTAVCopilotTelemetry
             _staticPoisFilePath = Path.Combine(tempDir, "gtav_engine_static_pois.json");
             _modErrorLogPath = Path.Combine(tempDir, "gtav_telemetry_mod_error.log");
             _modLoadedMarkerPath = Path.Combine(tempDir, "gtav_telemetry_mod_loaded.txt");
+            new Thread(FlushOutput) { IsBackground = true, Name = "GTA telemetry output" }.Start();
+            Aborted += (sender, args) =>
+            {
+                lock (_outputLock)
+                {
+                    _stoppingOutput = true;
+                    Monitor.Pulse(_outputLock);
+                }
+            };
             WriteLoadedMarker();
             Tick += OnTick;
             Interval = 0;
@@ -83,7 +104,7 @@ namespace GTAVCopilotTelemetry
                     DateTime.UtcNow,
                     _telemetryFilePath,
                     ver);
-                WriteAtomic(_modLoadedMarkerPath, text);
+                QueueWrite(_modLoadedMarkerPath, text);
             }
             catch (Exception)
             {
@@ -91,6 +112,11 @@ namespace GTAVCopilotTelemetry
         }
 
         private void LogModError(string stage, Exception ex)
+        {
+            QueueOutput(_modErrorLogPath, () => WriteModError(stage, ex));
+        }
+
+        private void WriteModError(string stage, Exception ex)
         {
             try
             {
@@ -127,14 +153,17 @@ namespace GTAVCopilotTelemetry
                     _staticPoisExported = true;
                 }
 
+                _cutsceneActive = Function.Call<bool>(Hash.IS_CUTSCENE_ACTIVE);
+                if (_cutsceneActive && _enableInGameHints) ClearEvasionState();
+
                 DateTime now = DateTime.UtcNow;
                 if ((now - _lastIoUtc).TotalMilliseconds >= 200)
                 {
-                    ReadCommands(now);
+                    if (_enableInGameHints && !_cutsceneActive) ReadCommands(now);
                     WriteTelemetry(playerPed);
                     _lastIoUtc = now;
                 }
-                DrawCommands(playerPed);
+                if (_enableInGameHints && !_cutsceneActive) DrawCommands(playerPed);
             }
             catch (Exception ex)
             {
@@ -199,17 +228,19 @@ namespace GTAVCopilotTelemetry
                 string zoneName = SafeZoneName(pos);
                 string streetName = SafeStreetName(pos);
                 bool isMissionActive = Game.IsMissionActive;
-                string activeMissionScript = "freeroam";
+                string activeMissionScript = isMissionActive ? "unknown" : "freeroam";
+                bool playerControlOn = Function.Call<bool>(Hash.IS_PLAYER_CONTROL_ON, Game.Player);
+                int interiorId = Function.Call<int>(Hash.GET_INTERIOR_FROM_ENTITY, playerPed);
                 try
                 {
-                    foreach (string scriptName in KnownMissionScripts)
+                    for (int i = 0; isMissionActive && i < KnownMissionHashes.Length; i++)
                     {
                         int runningCount = Function.Call<int>(
                             Hash.GET_NUMBER_OF_THREADS_RUNNING_THE_SCRIPT_WITH_THIS_HASH,
-                            unchecked((int)Game.GenerateHash(scriptName)));
+                            KnownMissionHashes[i]);
                         if (runningCount > 0)
                         {
-                            activeMissionScript = scriptName;
+                            activeMissionScript = KnownMissionScripts[i];
                             break;
                         }
                     }
@@ -223,6 +254,8 @@ namespace GTAVCopilotTelemetry
                 catch (Exception ex) { LogModError("GetActiveObjectiveBlipsJson", ex); }
 
                 string vehicleInfo = "On Foot";
+                string vehicleModel = "";
+                string vehicleModelHashJson = "null";
                 int tyresBurstCount = 0;
                 List<string> burstWheelIds = new List<string>();
                 string engineHealthJson = "null";
@@ -232,6 +265,9 @@ namespace GTAVCopilotTelemetry
                 {
                     try
                     {
+                        int vehicleHash = currentVeh.Model.Hash;
+                        vehicleModelHashJson = vehicleHash.ToString(CultureInfo.InvariantCulture);
+                        vehicleModel = Function.Call<string>(Hash.GET_DISPLAY_NAME_FROM_VEHICLE_MODEL, vehicleHash);
                         string vehName = "Vehicle";
                         try { vehName = currentVeh.LocalizedName ?? "Vehicle"; }
                         catch (Exception) { }
@@ -282,6 +318,9 @@ namespace GTAVCopilotTelemetry
                     "  \"protagonist\": \"{1}\",\n" +
                     "  \"is_mission_active\": {2},\n" +
                     "  \"active_mission_script\": \"{3}\",\n" +
+                    "  \"is_cutscene_active\": {31},\n" +
+                    "  \"is_player_control_on\": {32},\n" +
+                    "  \"interior_id\": {33},\n" +
                     "  \"location\": {{\n" +
                     "    \"x\": {4:F2},\n    \"y\": {5:F2},\n    \"z\": {6:F2},\n    \"heading\": {7:F1},\n    \"speed_mps\": {18:F2},\n" +
                     "    \"zone_name\": \"{8}\",\n    \"street_name\": \"{9}\"\n  }},\n" +
@@ -291,7 +330,8 @@ namespace GTAVCopilotTelemetry
                     "    \"any_tyre_burst\": {21},\n    \"tyres_burst_count\": {22},\n    \"burst_wheel_ids\": {26},\n" +
                     "    \"engine_health\": {27},\n    \"is_vehicle_on_fire\": {28},\n    \"is_vehicle_upside_down\": {29},\n" +
                     "    \"gps_turn\": {23},\n    \"gps_dist_m\": {24:F1},\n" +
-                    "    \"money\": {14},\n    \"current_weapon\": \"{15}\",\n    \"vehicle\": \"{16}\"\n  }},\n" +
+                    "    \"money\": {14},\n    \"current_weapon\": \"{15}\",\n    \"vehicle\": \"{16}\",\n" +
+                    "    \"vehicle_model\": {34},\n    \"vehicle_model_hash\": {35}\n  }},\n" +
                     "  \"nearby_police\": {25},\n" +
                     "  \"active_objectives\": {17}\n}}",
                     DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), EscapeJson(protagonist),
@@ -311,9 +351,14 @@ namespace GTAVCopilotTelemetry
                     engineHealthJson,
                     isVehOnFireJson,
                     isVehUpsideDownJson,
-                    isDeadJson);
+                    isDeadJson,
+                    _cutsceneActive ? "true" : "false",
+                    playerControlOn ? "true" : "false",
+                    interiorId,
+                    string.IsNullOrEmpty(vehicleModel) ? "null" : "\"" + EscapeJson(vehicleModel) + "\"",
+                    vehicleModelHashJson);
 
-                WriteAtomic(_telemetryFilePath, json);
+                QueueWrite(_telemetryFilePath, json);
             }
             catch (Exception ex)
             {
@@ -370,7 +415,7 @@ namespace GTAVCopilotTelemetry
                         { "x", p.X }, { "y", p.Y }, { "z", p.Z }, { "category", BlipCategory((int)blip.Sprite) }
                     });
                 }
-                WriteAtomic(_staticPoisFilePath, _serializer.Serialize(new Dictionary<string, object>
+                QueueWrite(_staticPoisFilePath, _serializer.Serialize(new Dictionary<string, object>
                 {
                     { "exported_at", DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() }, { "pois", records }
                 }));
@@ -688,6 +733,42 @@ namespace GTAVCopilotTelemetry
             return Math.Max(0, Math.Min(255, value));
         }
 
+        private void QueueWrite(string path, string contents)
+        {
+            QueueOutput(path, () => WriteAtomic(path, contents));
+        }
+
+        private void QueueOutput(string key, Action write)
+        {
+            lock (_outputLock)
+            {
+                if (_stoppingOutput) return;
+                // Keep the newest snapshot for each file if the disk falls behind.
+                _pendingOutput[key] = write;
+                Monitor.Pulse(_outputLock);
+            }
+        }
+
+        private void FlushOutput()
+        {
+            while (true)
+            {
+                List<Action> batch;
+                lock (_outputLock)
+                {
+                    while (_pendingOutput.Count == 0 && !_stoppingOutput) Monitor.Wait(_outputLock);
+                    if (_pendingOutput.Count == 0) return;
+                    batch = new List<Action>(_pendingOutput.Values);
+                    _pendingOutput.Clear();
+                }
+                foreach (Action output in batch)
+                {
+                    try { output(); }
+                    catch (Exception ex) { WriteModError("FlushOutput", ex); }
+                }
+            }
+        }
+
         private static void WriteAtomic(string path, string contents)
         {
             string tempFile = path + ".tmp." + Guid.NewGuid().ToString("N");
@@ -711,14 +792,15 @@ namespace GTAVCopilotTelemetry
                     }
                     catch (IOException)
                     {
-                        if (attempt < 2) Thread.Sleep(5);
+                        if (attempt == 2) throw;
+                        Thread.Sleep(5);
                     }
                     catch (UnauthorizedAccessException)
                     {
-                        if (attempt < 2) Thread.Sleep(5);
+                        if (attempt == 2) throw;
+                        Thread.Sleep(5);
                     }
                 }
-                File.Copy(tempFile, path, true);
             }
             finally
             {

@@ -11,7 +11,6 @@ import os
 from pathlib import Path
 import queue
 import site
-import subprocess
 import sys
 import time
 import traceback
@@ -301,6 +300,7 @@ class Overlay:
         self.async_guide = AsyncGuideController()
         self._visible_answer_request_id: int | None = None
         self._last_coordinated: CoordinatedGuidance | None = None
+        self._cutscene_active = False
         self._evasion_commands_path: Path | None = None
         self._last_telem_diag: TelemetryDiagnostic | None = None
         self._last_telem_diag_mono: float = 0.0
@@ -752,17 +752,33 @@ class Overlay:
             if telemetry_ok
             else (f"遥测过期({age_seconds:.0f}s)" if t_status == "stale" and age_seconds is not None else "离线模式(无实时遥测)")
         )
+        cutscene_active = telemetry_ok and data.get("is_cutscene_active") is True
+        if cutscene_active != self._cutscene_active:
+            self._cutscene_active = cutscene_active
+            if cutscene_active:
+                self._close_question()
+                self.root.withdraw()
+                self.mission_coordinator.context_epoch += 1
+            elif self.hud_visible:
+                self.show_hud()
+
         coordinated = self.mission_coordinator.evaluate(
-            data if data else None,
+            data if telemetry_ok else None,
             telemetry_stale=not telemetry_ok,
             hint_level=self._current_tier,
         )
-        if coordinated.reset_reason:
+        if self.async_guide.epoch != self.mission_coordinator.context_epoch:
             self.async_guide.invalidate_context(self.mission_coordinator.context_epoch)
+        if coordinated.reset_reason:
             self._current_tier = "direction"
             if not coordinated.evasion.active:
                 self._showing_local_advice = True
             self._update_tier_header()
+        if coordinated.reset_reason in ("mission_started",) or (
+            coordinated.reset_reason and coordinated.reset_reason.startswith("mission_switched")
+        ):
+            if coordinated.mission.briefing and self.hud_visible and not self._cutscene_active:
+                self.set_advice(f"{coordinated.l1_text}\n\n{coordinated.mission.briefing}")
 
         self._last_coordinated = coordinated
         self._publish_evasion_commands(coordinated.evasion)
@@ -804,7 +820,7 @@ class Overlay:
             self.telemetry.insert(END, telem_text)
             self.telemetry.configure(state="disabled")
             self.telemetry.yview_moveto(scroll)
-        if self._showing_local_advice:
+        if self._showing_local_advice and not self._cutscene_active:
             hint = coordinated.evasion.rationale if coordinated.evasion.active else coordinated.l1_text
             if self.advice.get("1.0", "end-1c") != hint:
                 self.set_advice(hint, local=True)
@@ -877,7 +893,7 @@ class Overlay:
 
     def enforce_topmost(self) -> None:
         """Keep overlay topmost ONLY when `self.hud_visible` is True; never unhide hidden HUD."""
-        if not self.hud_visible or self._closed:
+        if not self.hud_visible or self._closed or self._cutscene_active:
             return
         if os.name != "nt":
             return
@@ -903,6 +919,8 @@ class Overlay:
     def show_hud(self) -> None:
         """Show HUD without stealing focus from the game."""
         self.hud_visible = True
+        if self._cutscene_active:
+            return
         self._fit_hud()
         self.root.deiconify()
         if os.name == "nt" and self._enable_windows_hooks and not self._window_handle:
@@ -918,12 +936,15 @@ class Overlay:
             self.show_hud()
 
     def _ensure_coordinated(self) -> CoordinatedGuidance:
-        if self._last_coordinated is not None:
-            return self._last_coordinated
-        data, age_s, status = read_telemetry_with_meta()
-        return self.mission_coordinator.evaluate(data if data else None, telemetry_stale=(status != "fresh"))
+        data, _, status = read_telemetry_with_meta()
+        coord = self.mission_coordinator.evaluate(data if status == "fresh" else None, telemetry_stale=status != "fresh")
+        if self.async_guide.epoch != self.mission_coordinator.context_epoch:
+            self.async_guide.invalidate_context(self.mission_coordinator.context_epoch)
+        return coord
 
     def trigger_progressive_guide(self) -> None:
+        if self._cutscene_active:
+            return
         coord = self._ensure_coordinated()
         was_visible = self.hud_visible
         if not self.hud_visible:
@@ -941,13 +962,11 @@ class Overlay:
         self._update_tier_header()
 
     def request_analysis(self) -> None:
-        if self.question_window is not None:
+        if self.question_window is not None or self._cutscene_active:
             return
         if not self.hud_visible:
             self.show_hud()
         coord = self._ensure_coordinated()
-        if coord.evasion.active:
-            return
         started, note = self.async_guide.trigger_question_or_analyze(
             coord,
             player_correction=self.mission_coordinator.player_correction,
@@ -964,6 +983,8 @@ class Overlay:
 
     def open_question(self) -> None:
         """Open (or toggle/refocus) the interactive question & player-correction window."""
+        if self._cutscene_active:
+            return
         if self.question_window is not None:
             try:
                 if self.question_window.focus_displayof() is not None:
@@ -1169,6 +1190,7 @@ class Overlay:
         vars_map: dict[str, StringVar] = {}
         fields = [
             ("toggle_hud", "显示 / 隐藏 HUD"),
+            ("mission_brief", "任务红线与金牌"),
             ("progressive_guide", "渐进引导 (L1→L2→L3)"),
             ("screen_analyze", "单帧游戏画面分析"),
             ("quick_ask", "打开提问 / 玩家纠偏"),
@@ -1288,6 +1310,10 @@ class Overlay:
                 self.request_analysis()
             elif action == "quick_ask":
                 self.open_question()
+            elif action == "mission_brief" and not self._cutscene_active:
+                coord = self._ensure_coordinated()
+                self.show_hud()
+                self.set_advice(coord.mission.briefing or "当前任务暂无可用的红线与金牌条目。")
 
         for ev in self.async_guide.process_pending_events():
             if ev.kind == "bundle_silent_cached":
@@ -1389,13 +1415,17 @@ class Overlay:
                 for key in ("protagonist", "is_mission_active", "active_mission_script", "location", "active_objectives")
                 if key in fresh
             }
-        last_mission = data if status == "stale" and data.get("is_mission_active") is True else {}
+        last_mission = (
+            data if status == "stale" and age is not None and 0 <= age <= 300.0
+            and data.get("is_mission_active") is True else {}
+        )
         mission_id = str((fresh or last_mission).get("active_mission_script") or "")
-        guide = get_mission_guide_for_api(mission_id, question)
-        if self.mission_coordinator.player_correction and (not guide or guide["selected_by"] != "player_question"):
-            corrected_guide = get_mission_guide_for_api(question=self.mission_coordinator.player_correction)
-            if corrected_guide:
-                guide = {**corrected_guide, "selected_by": "player_correction"}
+        self.mission_coordinator.expire_player_correction()
+        guide = get_mission_guide_for_api(
+            mission_id, question, player_correction=self.mission_coordinator.player_correction,
+            max_chapter=self.mission_coordinator.story_chapter if coordinated else None,
+            allow_endings=self.mission_coordinator.big_score_finished,
+        )
         if guide:
             if not fresh and guide["selected_by"] == "telemetry":
                 guide = {**guide, "selected_by": "last_telemetry", "telemetry_age_seconds": age}
@@ -1408,7 +1438,7 @@ class Overlay:
         return context
 
 
-def install_mss_if_needed() -> None:
+def load_capture_dependencies() -> None:
     global mss, Image
     bootstrap_local_venv_site_packages()
     if mss is None:
@@ -1425,30 +1455,9 @@ def install_mss_if_needed() -> None:
             Image = pil_image_module
         except Exception:
             pass
-    if mss is not None and Image is not None:
-        return
-
-    try:
-        subprocess.run(
-            [sys.executable, "-m", "pip", "install", "--quiet", "--disable-pip-version-check", "mss", "Pillow"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            timeout=6,
-            check=False,
-        )
-        if mss is None:
-            import mss as mss_module
-
-            mss = mss_module
-        if Image is None:
-            from PIL import Image as pil_image_module
-
-            Image = pil_image_module
-    except Exception:
-        pass
 
 
 if __name__ == "__main__":
     load_local_env()
-    install_mss_if_needed()
+    load_capture_dependencies()
     Overlay().run()

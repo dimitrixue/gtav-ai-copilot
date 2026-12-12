@@ -16,7 +16,7 @@
       "kind": "story",
       "mission_number": 1,
       "name": "Prologue",
-      "title_zh": "Prologue",
+      "title_zh": "序幕",
       "title_en": "Prologue",
       "characters": [],
       "description": "In 2004, Michael Townley, Trevor Philips, and Brad Snider attempt to rob a bank in Ludendorff, North Yankton.",
@@ -123,7 +123,12 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "walkthrough_only"
-      }
+      },
+      "title_zh_hant": "序曲",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "序章"
+      ]
     },
     "armenian1": {
       "script_id": "armenian1",
@@ -131,7 +136,7 @@
       "kind": "story",
       "mission_number": 2,
       "name": "Franklin and Lamar",
-      "title_zh": "富兰克林与拉玛 / Franklin and Lamar",
+      "title_zh": "难兄难弟",
       "title_en": "Franklin and Lamar",
       "characters": [],
       "description": "Franklin Clinton and his best friend Lamar Davis must repossess a pair of high-end sports cars and race them back to Simeon Yetarian's dealership.",
@@ -197,7 +202,13 @@
         "gold_medal_applicability": "listed",
         "tips": "sourced",
         "summary_status": "gold_only"
-      }
+      },
+      "title_zh_hant": "富蘭克林和拉瑪",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "富兰克林与拉玛",
+        "富蘭克林與拉瑪"
+      ]
     },
     "armenian2": {
       "script_id": "armenian2",
@@ -205,7 +216,7 @@
       "kind": "story",
       "mission_number": 3,
       "name": "Repossession",
-      "title_zh": "Repossession",
+      "title_zh": "有借有还",
       "title_en": "Repossession",
       "characters": [],
       "description": "Franklin and Lamar must repossess a green motorcycle belonging to a member of the Vagos gang.",
@@ -268,7 +279,12 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "gold_only"
-      }
+      },
+      "title_zh_hant": "有借有還",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "回收行动"
+      ]
     },
     "armenian3": {
       "script_id": "armenian3",
@@ -276,7 +292,7 @@
       "kind": "story",
       "mission_number": 4,
       "name": "Complications",
-      "title_zh": "Complications",
+      "title_zh": "节外生枝",
       "title_en": "Complications",
       "characters": [],
       "description": "Franklin must break into Michael's house and repossess his son's car without being detected by anyone on the property.",
@@ -379,7 +395,13 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "錯綜復雜",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "错综复杂",
+        "錯綜複雜"
+      ]
     },
     "father_son": {
       "script_id": null,
@@ -387,7 +409,7 @@
       "kind": "story",
       "mission_number": 5,
       "name": "Father/Son",
-      "title_zh": "Father/Son",
+      "title_zh": "其父其子",
       "title_en": "Father/Son",
       "characters": [],
       "description": "Michael and Franklin try to save the former's son Jimmy from gangsters who have stolen Michael's yacht.",
@@ -468,7 +490,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "其父其子",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "有其父必有其子",
+        "父与子",
+        "父與子"
+      ]
     },
     "marriage_counseling": {
       "script_id": null,
@@ -476,7 +505,7 @@
       "kind": "story",
       "mission_number": 6,
       "name": "Marriage Counseling",
-      "title_zh": "Marriage Counseling",
+      "title_zh": "婚姻咨询",
       "title_en": "Marriage Counseling",
       "characters": [],
       "description": "Michael and Franklin must chase a tennis coach who was caught sleeping with Michael's wife. Following the coach to a mansion in Vinewood Hills, Michael damages the house in his anger, unaware of the identity of its true owner.",
@@ -561,7 +590,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "婚姻咨詢",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "daddy_s_little_girl": {
       "script_id": null,
@@ -569,7 +600,7 @@
       "kind": "story",
       "mission_number": 7,
       "name": "Daddy's Little Girl",
-      "title_zh": "Daddy's Little Girl",
+      "title_zh": "掌上明珠",
       "title_en": "Daddy's Little Girl",
       "characters": [],
       "description": "Michael decides to take Jimmy for a bike ride on Vespucci Beach. When Jimmy reveals that his sister Tracey is \"entertaining\" some guests at a party on a yacht out in the ocean, Michael goes to crash the party and save his daughter.",
@@ -666,7 +697,12 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "掌上明珠",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "爸爸的小女孩"
+      ]
     },
     "chop": {
       "script_id": null,
@@ -674,7 +710,7 @@
       "kind": "story",
       "mission_number": 8,
       "name": "Chop",
-      "title_zh": null,
+      "title_zh": "小查",
       "title_en": "Chop",
       "characters": [],
       "description": "Lamar plans to earn some extra cash by getting into the kidnapping business, and convinces Franklin to help him kidnap a Ballas member named D with the help of his pet , Chop.",
@@ -735,7 +771,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "小查",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "the_long_stretch": {
       "script_id": null,
@@ -743,7 +781,7 @@
       "kind": "story",
       "mission_number": 9,
       "name": "The Long Stretch",
-      "title_zh": "The Long Stretch",
+      "title_zh": "误入陷阱",
       "title_en": "The Long Stretch",
       "characters": [],
       "description": "Lamar and his friend Stretch ask Franklin to accompany them to a deal with D. When the deal turns out to be an ambush, the trio must escape from the Ballas and the police.",
@@ -850,7 +888,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "誤踩陷阱",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "漫长一程",
+        "漫長一程",
+        "误踩陷阱"
+      ]
     },
     "lester1": {
       "script_id": "lester1",
@@ -858,7 +903,7 @@
       "kind": "story",
       "mission_number": 10,
       "name": "Friend Request",
-      "title_zh": "Friend Request",
+      "title_zh": "好友请求",
       "title_en": "Friend Request",
       "characters": [],
       "description": "Michael reunites with his old friend Lester Crest, who asks him for a favor: to infiltrate the corporate headquarters of Lifeinvader and rig a prototype of their latest invention (the Lifeinvader Phone) with an explosive, which is later activated at a press conference, killing their founder and CEO, Jay Norris.",
@@ -963,7 +1008,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "交換條件",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "jewelry_setup1": {
       "script_id": "jewelry_setup1",
@@ -971,7 +1018,7 @@
       "kind": "story",
       "mission_number": 11,
       "name": "Casing the Jewel Store",
-      "title_zh": "Casing the Jewel Store",
+      "title_zh": "侦察珠宝店",
       "title_en": "Casing the Jewel Store",
       "characters": [],
       "description": "Michael and Lester scout out and plan a robbery of a jewelry store to pay off the former's debt to Martin Madrazo.",
@@ -1082,7 +1129,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "偵察珠寶店",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "珠宝店侦查",
+        "珠宝店侦察",
+        "珠寶店偵察"
+      ]
     },
     "carbine_rifles": {
       "script_id": null,
@@ -1090,7 +1144,7 @@
       "kind": "story",
       "mission_number": 12,
       "name": "Carbine Rifles",
-      "title_zh": "Carbine Rifles",
+      "title_zh": "卡宾步枪",
       "title_en": "Carbine Rifles",
       "characters": [],
       "description": "Steal some Carbine Rifles from the police.",
@@ -1143,7 +1197,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "卡賓步槍",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "bugstars_equipment": {
       "script_id": null,
@@ -1151,7 +1207,7 @@
       "kind": "story",
       "mission_number": 13,
       "name": "Bugstars Equipment",
-      "title_zh": "Bugstars Equipment",
+      "title_zh": "除虫大师装备",
       "title_en": "Bugstars Equipment",
       "characters": [],
       "description": "Steal an exterminator van.",
@@ -1204,7 +1260,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "蟲蟲剋星",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "bz_gas_grenades": {
       "script_id": null,
@@ -1212,7 +1270,7 @@
       "kind": "story",
       "mission_number": 14,
       "name": "BZ Gas Grenades",
-      "title_zh": "BZ Gas Grenades",
+      "title_zh": "毒气手榴弹",
       "title_en": "BZ Gas Grenades",
       "characters": [],
       "description": "Steal a van containing gas grenades.",
@@ -1265,7 +1323,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "如墜五裏霧",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "jewelry_heist": {
       "script_id": "jewelry_heist",
@@ -1273,7 +1333,7 @@
       "kind": "story",
       "mission_number": 15,
       "name": "The Jewel Store Job",
-      "title_zh": "珠光宝气 / The Jewel Store Job",
+      "title_zh": "珠宝店劫案",
       "title_en": "The Jewel Store Job",
       "characters": [],
       "description": "Michael, Franklin, and their accomplices steal millions of dollars' worth of jewelry from Vangelico, escaping from the police on motorbikes. The heist can be performed in two ways: Loud Approach or Smart Approach, based on the player's choice in Casing the Jewel Store.",
@@ -1329,7 +1389,13 @@
         "gold_medal_applicability": "listed",
         "tips": "sourced",
         "summary_status": "gold_only"
-      }
+      },
+      "title_zh_hant": "珠光寶氣",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "抢劫珠宝店",
+        "搶劫珠寶店"
+      ]
     },
     "trevor1": {
       "script_id": "trevor1",
@@ -1337,7 +1403,7 @@
       "kind": "story",
       "mission_number": 16,
       "name": "Mr. Philips",
-      "title_zh": "菲利普先生 / Mr. Philips",
+      "title_zh": "菲利普先生",
       "title_en": "Mr. Philips",
       "characters": [],
       "description": "After discovering Michael is still alive, Trevor murders Johnny Klebitz and goes to kill more members of The Lost MC at their trailer park before they can retaliate. Afterwards, he intimidates Aztecas leader Ortega, securing control of Blaine County's methamphetamine trade.",
@@ -1421,7 +1487,9 @@
         "gold_medal_applicability": "listed",
         "tips": "sourced",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "菲利普先生",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "nervous_ron": {
       "script_id": null,
@@ -1429,7 +1497,7 @@
       "kind": "story",
       "mission_number": 17,
       "name": "Nervous Ron",
-      "title_zh": "Nervous Ron",
+      "title_zh": "焦虑的小罗",
       "title_en": "Nervous Ron",
       "characters": [],
       "description": "Trevor is furious after some members of The Lost MC vandalized his trailer and heads to the Sandy Shores Airfield with his friend Ron Jakowski to kill them and take over their arms dealing business.",
@@ -1564,7 +1632,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "焦慮小羅",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "trevor_philips_industries": {
       "script_id": null,
@@ -1572,7 +1642,7 @@
       "kind": "story",
       "mission_number": 18,
       "name": "Trevor Philips Industries",
-      "title_zh": "Trevor Philips Industries",
+      "title_zh": "崔佛·菲利普产业",
       "title_en": "Trevor Philips Industries",
       "characters": [],
       "description": "While meeting with Tao Cheng and his translator to negotiate a partnership with the Los Santos Triads, Trevor must defend his meth lab from the Aztecas with the help of his crystal meth manufacturer, Chef.",
@@ -1667,7 +1737,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "崔佛·菲利普企業",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "crystal_maze": {
       "script_id": null,
@@ -1675,7 +1747,7 @@
       "kind": "story",
       "mission_number": 19,
       "name": "Crystal Maze",
-      "title_zh": "Crystal Maze",
+      "title_zh": "冰毒迷宫",
       "title_en": "Crystal Maze",
       "characters": [],
       "description": "After discovering that the Triads have decided to use the O'Neil Brothers as suppliers instead of him, Trevor raids the O'Neils' farmhouse, which doubles as a meth lab, and sets fire to the place, killing most of the brothers in the process.",
@@ -1776,7 +1848,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "冰毒迷宮",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "friends_reunited": {
       "script_id": null,
@@ -1784,7 +1858,7 @@
       "kind": "story",
       "mission_number": 20,
       "name": "Friends Reunited",
-      "title_zh": "Friends Reunited",
+      "title_zh": "老友团聚",
       "title_en": "Friends Reunited",
       "characters": [],
       "description": "After his friend Wade Hebert returns with news of Michael's whereabouts, Trevor destroys The Lost MC's trailer park and travels to Los Santos with Wade, moving into the apartment of Wade's cousin Floyd.",
@@ -1891,7 +1965,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "重修舊好",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "family4": {
       "script_id": "family4",
@@ -1899,7 +1975,7 @@
       "kind": "story",
       "mission_number": 21,
       "name": "Fame or Shame",
-      "title_zh": "出名或出丑 / Fame or Shame",
+      "title_zh": "出名或出丑",
       "title_en": "Fame or Shame",
       "characters": [],
       "description": "After a tense reunion, Michael and Trevor hear that Tracey is trying out for Fame or Shame and go to the auditions to prevent her from humiliating herself. During the audition, Lazlow Jones performs a sexual pose on Tracey, and the duo pursue him in retaliation.",
@@ -1998,7 +2074,9 @@
         "gold_medal_applicability": "listed",
         "tips": "sourced",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "出名或出醜",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "dead_man_walking": {
       "script_id": null,
@@ -2006,7 +2084,7 @@
       "kind": "story",
       "mission_number": 22,
       "name": "Dead Man Walking",
-      "title_zh": "Dead Man Walking",
+      "title_zh": "死里逃生",
       "title_en": "Dead Man Walking",
       "characters": [],
       "description": "Michael meets with Dave Norton to discuss Trevor's return before Dave asks Michael for a favor: to infiltrate the city morgue and confirm the death of an FIB suspect.",
@@ -2117,7 +2195,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "死裡逃生",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "three_s_company": {
       "script_id": null,
@@ -2125,7 +2205,7 @@
       "kind": "story",
       "mission_number": 23,
       "name": "Three's Company",
-      "title_zh": "Three's Company",
+      "title_zh": "三人成众",
       "title_en": "Three's Company",
       "characters": [],
       "description": "After meeting Steve Haines, Michael is blackmailed into helping the FIB and must work with Franklin and Trevor to retrieve Mr. K from the IAA Headquarters.",
@@ -2234,7 +2314,13 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "三人成伍",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "三人一组",
+        "三人一組"
+      ]
     },
     "by_the_book": {
       "script_id": null,
@@ -2242,7 +2328,7 @@
       "kind": "story",
       "mission_number": 24,
       "name": "By the Book",
-      "title_zh": "By the Book",
+      "title_zh": "照章办事",
       "title_en": "By the Book",
       "characters": [],
       "description": "Trevor must torture Mr. K to extract information that can help Michael and Dave identify and assassinate a suspected terrorist.",
@@ -2365,7 +2451,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "依計行事",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "照本宣科",
+        "按章办事",
+        "按章辦事"
+      ]
     },
     "scouting_the_port": {
       "script_id": null,
@@ -2373,7 +2466,7 @@
       "kind": "story",
       "mission_number": 25,
       "name": "Scouting the Port",
-      "title_zh": "Scouting the Port",
+      "title_zh": "港口探查",
       "title_en": "Scouting the Port",
       "characters": [],
       "description": "Trevor, Wade, and Floyd scout out the Port of Los Santos in preparation for a planned robbery of Merryweather Security.",
@@ -2546,7 +2639,13 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "探察港口",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "港口侦察",
+        "港口偵察"
+      ]
     },
     "minisub": {
       "script_id": null,
@@ -2554,7 +2653,7 @@
       "kind": "story",
       "mission_number": 26,
       "name": "Minisub",
-      "title_zh": "Minisub",
+      "title_zh": "小型潜水艇",
       "title_en": "Minisub",
       "characters": [],
       "description": "Steal a submarine off a freighter.",
@@ -2623,7 +2722,13 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "遁跡潛行",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "小潜艇",
+        "小潛艇"
+      ]
     },
     "cargobob": {
       "script_id": null,
@@ -2631,7 +2736,7 @@
       "kind": "story",
       "mission_number": 27,
       "name": "Cargobob",
-      "title_zh": null,
+      "title_zh": "运兵直升机",
       "title_en": "Cargobob",
       "characters": [],
       "description": "Steal the Cargobob from Fort Zancudo.",
@@ -2684,7 +2789,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "運兵直升機",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "运兵机",
+        "運兵機",
+        "运兵直升机抢夺"
+      ]
     },
     "the_merryweather_heist": {
       "script_id": null,
@@ -2692,7 +2804,7 @@
       "kind": "story",
       "mission_number": 28,
       "name": "The Merryweather Heist",
-      "title_zh": "The Merryweather Heist",
+      "title_zh": "抢劫梅利威瑟",
       "title_en": "The Merryweather Heist",
       "characters": [],
       "description": "Trevor, Michael, and Franklin steal a Merryweather high-tech device, either at the docks or out in the ocean, only to be forced to return it immediately afterwards. The heist can be performed in two ways: Freighter Method or Offshore Method, based on the player's choice in Scouting the Port.",
@@ -2921,7 +3033,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "搶劫梅利威瑟",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "梅利威瑟劫案",
+        "梅利韦瑟劫案",
+        "梅利威瑟搶劫"
+      ]
     },
     "did_somebody_say_yoga": {
       "script_id": null,
@@ -2929,7 +3048,7 @@
       "kind": "story",
       "mission_number": 29,
       "name": "Did Somebody Say Yoga?",
-      "title_zh": "Did Somebody Say Yoga?",
+      "title_zh": "瑜伽初体验",
       "title_en": "Did Somebody Say Yoga?",
       "characters": [],
       "description": "Michael decides to give yoga a try with his wife and her instructor to see what it's like. However, after Michael attacks the instructor in an outburst, and later unknowingly takes drugs while driving Jimmy back home from Burger Shot, he finds himself abandoned by his family.",
@@ -3036,7 +3155,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "平安喜樂",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "瑜伽",
+        "有人说瑜伽吗",
+        "有人說瑜伽嗎"
+      ]
     },
     "hood_safari": {
       "script_id": null,
@@ -3044,7 +3170,7 @@
       "kind": "story",
       "mission_number": 30,
       "name": "Hood Safari",
-      "title_zh": "Hood Safari",
+      "title_zh": "毒窟逃亡",
       "title_en": "Hood Safari",
       "characters": [],
       "description": "Franklin, Trevor, and Lamar have to fight their way through an ambush at Grove Street after a drug deal set up by Stretch goes wrong.",
@@ -3171,7 +3297,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "毒窟逃亡",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "游猎街区",
+        "遊獵街區",
+        "黑帮地盘"
+      ]
     },
     "assassin_valet": {
       "script_id": "assassin_valet",
@@ -3179,7 +3312,7 @@
       "kind": "story",
       "mission_number": 31,
       "name": "The Hotel Assassination",
-      "title_zh": "The Hotel Assassination",
+      "title_zh": "饭店暗杀行动",
       "title_en": "The Hotel Assassination",
       "characters": [],
       "description": "Lester asks Franklin to assassinate Brett Lowrey, the CEO of Bilkinton Research, to help his stock market manipulation, rewarding him with a new safehouse in Vinewood Hills.",
@@ -3244,7 +3377,23 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "飯店暗殺行動",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "酒店暗杀",
+        "饭店暗杀"
+      ],
+      "stock_guide": [
+        {
+          "timing": "任务前",
+          "action": "如 BAWSAQ 可用，买入 Betta Pharmaceuticals（BET）。"
+        },
+        {
+          "timing": "任务后",
+          "action": "观察 BET 涨幅卖出；LCN 的 Bilkinton（BIL）跌后可跟踪反弹。"
+        }
+      ]
     },
     "blitz_play_intro": {
       "script_id": null,
@@ -3252,7 +3401,7 @@
       "kind": "story",
       "mission_number": 32,
       "name": "Blitz Play Intro",
-      "title_zh": "Blitz Play Intro",
+      "title_zh": "闪电突击（计划）",
       "title_en": "Blitz Play Intro",
       "characters": [],
       "description": "Michael, Franklin, and Trevor meet up with Steve Haines, Dave Norton, and Andreas Sanchez at the Murrieta Oil Field to discuss business.",
@@ -3273,7 +3422,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "閃電突擊（計劃）",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "masks": {
       "script_id": null,
@@ -3281,7 +3432,7 @@
       "kind": "story",
       "mission_number": 33,
       "name": "Masks",
-      "title_zh": "Masks",
+      "title_zh": "面具",
       "title_en": "Masks",
       "characters": [],
       "description": "Buy masks at a Vespucci Beach mask shop.",
@@ -3332,7 +3483,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "面具",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "boiler_suits": {
       "script_id": null,
@@ -3340,7 +3493,7 @@
       "kind": "story",
       "mission_number": 34,
       "name": "Boiler Suits",
-      "title_zh": "Boiler Suits",
+      "title_zh": "连身工作服",
       "title_en": "Boiler Suits",
       "characters": [],
       "description": "Buy boiler suits at Ammu-Nation.",
@@ -3397,7 +3550,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "連身工作服",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "trash_truck": {
       "script_id": null,
@@ -3405,7 +3560,7 @@
       "kind": "story",
       "mission_number": 35,
       "name": "Trash Truck",
-      "title_zh": "Trash Truck",
+      "title_zh": "垃圾车",
       "title_en": "Trash Truck",
       "characters": [],
       "description": "Steal a garbage truck.",
@@ -3484,7 +3639,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "垃圾車",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "tow_truck": {
       "script_id": null,
@@ -3492,7 +3649,7 @@
       "kind": "story",
       "mission_number": 36,
       "name": "Tow Truck",
-      "title_zh": null,
+      "title_zh": "拖吊车",
       "title_en": "Tow Truck",
       "characters": [],
       "description": "Steal a tow truck.",
@@ -3565,7 +3722,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "拖車",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "blitz_play": {
       "script_id": null,
@@ -3573,7 +3732,7 @@
       "kind": "story",
       "mission_number": 37,
       "name": "Blitz Play",
-      "title_zh": "Blitz Play",
+      "title_zh": "闪电突击",
       "title_en": "Blitz Play",
       "characters": [],
       "description": "Michael, Franklin, and Trevor must steal agency funds from an armored car and deliver them to Steve Haines' contact, Devin Weston.",
@@ -3722,7 +3881,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "閃電突擊",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "i_fought_the_law": {
       "script_id": null,
@@ -3730,7 +3891,7 @@
       "kind": "story",
       "mission_number": 38,
       "name": "I Fought the Law...",
-      "title_zh": "I Fought the Law...",
+      "title_zh": "拒不伏法",
       "title_en": "I Fought the Law...",
       "characters": [],
       "description": "Michael and Trevor pose as police officers to steal an Entity XF and a Cheetah for Devin Weston, after the cars' drivers are challenged to a street race by Franklin.",
@@ -3841,7 +4002,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "天王老子",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "eye_in_the_sky": {
       "script_id": null,
@@ -3849,7 +4012,7 @@
       "kind": "story",
       "mission_number": 39,
       "name": "Eye in the Sky",
-      "title_zh": "Eye in the Sky",
+      "title_zh": "天网恢恢",
       "title_en": "Eye in the Sky",
       "characters": [],
       "description": "Trevor must use the LSPD's latest identification technology to locate the owner of a Z-Type so Franklin can steal the car for Devin Weston.",
@@ -3982,7 +4145,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "天網恢恢",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "mr_richards": {
       "script_id": null,
@@ -3990,7 +4155,7 @@
       "kind": "story",
       "mission_number": 40,
       "name": "Mr. Richards",
-      "title_zh": "Mr. Richards",
+      "title_zh": "理查兹先生",
       "title_en": "Mr. Richards",
       "characters": [],
       "description": "Michael must persuade Rocco Pelosi to obey Solomon Richards' wishes for his latest film.",
@@ -4097,7 +4262,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "膽大妄為",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "caida_libre": {
       "script_id": null,
@@ -4105,7 +4272,7 @@
       "kind": "story",
       "mission_number": 41,
       "name": "Caida Libre",
-      "title_zh": "Caida Libre",
+      "title_zh": "飞行事故",
       "title_en": "Caida Libre",
       "characters": [],
       "description": "Michael must shoot down Martin Madrazo's cousin's plane in order for Trevor to retrieve a package for Madrazo.",
@@ -4176,7 +4343,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "飛行事故",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "deep_inside": {
       "script_id": null,
@@ -4184,7 +4353,7 @@
       "kind": "story",
       "mission_number": 42,
       "name": "Deep Inside",
-      "title_zh": "Deep Inside",
+      "title_zh": "谍影重重",
       "title_en": "Deep Inside",
       "characters": [],
       "description": "Franklin must infiltrate Backlot City to steal a JB 700 for Devin Weston.",
@@ -4265,7 +4434,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "諜影重重",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "minor_turbulence": {
       "script_id": null,
@@ -4273,7 +4444,7 @@
       "kind": "story",
       "mission_number": 43,
       "name": "Minor Turbulence",
-      "title_zh": "Minor Turbulence",
+      "title_zh": "有惊无险",
       "title_en": "Minor Turbulence",
       "characters": [],
       "description": "While hiding from Martin Madrazo with Michael, Trevor is informed of a Merryweather cargo plane carrying weapons and attempts to hijack it mid-flight.",
@@ -4384,7 +4555,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "以小吃大",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "paleto_score_setup": {
       "script_id": null,
@@ -4392,7 +4565,7 @@
       "kind": "story",
       "mission_number": 44,
       "name": "Paleto Score Setup",
-      "title_zh": "Paleto Score Setup",
+      "title_zh": "佩立托劫案准备",
       "title_en": "Paleto Score Setup",
       "characters": [],
       "description": "Michael, Trevor, and Lester scout out the bank and police of Paleto Bay in preparation for a robbery.",
@@ -4515,7 +4688,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "搶劫佩立托计劃",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "military_hardware": {
       "script_id": null,
@@ -4523,7 +4698,7 @@
       "kind": "story",
       "mission_number": 45,
       "name": "Military Hardware",
-      "title_zh": "Military Hardware",
+      "title_zh": "军用装备",
       "title_en": "Military Hardware",
       "characters": [],
       "description": "Steal the military convoy.",
@@ -4604,7 +4779,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "鐵馬金戈",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "predator": {
       "script_id": null,
@@ -4612,7 +4789,7 @@
       "kind": "story",
       "mission_number": 46,
       "name": "Predator",
-      "title_zh": null,
+      "title_zh": "狩猎之夜",
       "title_en": "Predator",
       "characters": [],
       "description": "Trevor, Michael, Franklin, and Chop hunt down the remaining O'Neil Brothers in the woods of Raton Canyon.",
@@ -4731,7 +4908,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "弱肉強食",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "the_paleto_score": {
       "script_id": null,
@@ -4739,7 +4918,7 @@
       "kind": "story",
       "mission_number": 47,
       "name": "The Paleto Score",
-      "title_zh": "The Paleto Score",
+      "title_zh": "佩立托劫案",
       "title_en": "The Paleto Score",
       "characters": [],
       "description": "Michael, Trevor, Franklin, and one accomplice rob the bank in Paleto Bay to finance an upcoming raid on a research facility.",
@@ -4894,7 +5073,13 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "搶劫佩立托",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "佩里托湾劫案",
+        "抢劫佩立托"
+      ]
     },
     "derailed": {
       "script_id": null,
@@ -4902,7 +5087,7 @@
       "kind": "story",
       "mission_number": 48,
       "name": "Derailed",
-      "title_zh": "Derailed",
+      "title_zh": "脱轨而出",
       "title_en": "Derailed",
       "characters": [],
       "description": "Michael and Trevor hijack a Merryweather train to nab whatever gold or loot it contains in the hopes of giving it to Martin Madrazo as a peace offering.",
@@ -5011,7 +5196,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "覆車之軌",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "monkey_business": {
       "script_id": null,
@@ -5019,7 +5206,7 @@
       "kind": "story",
       "mission_number": 49,
       "name": "Monkey Business",
-      "title_zh": "Monkey Business",
+      "title_zh": "不法勾当",
       "title_en": "Monkey Business",
       "characters": [],
       "description": "Michael, Dave Norton, and Steve Haines infiltrate a research facility to steal a neurotoxin, with help from Trevor and Franklin. Afterwards, Trevor returns Patricia to Martin Madrazo, along with his and Michael's peace offering, allowing the pair to return to Los Santos.",
@@ -5090,7 +5277,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "不法勾當",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "hang_ten": {
       "script_id": null,
@@ -5098,7 +5287,7 @@
       "kind": "story",
       "mission_number": 50,
       "name": "Hang Ten",
-      "title_zh": "Hang Ten",
+      "title_zh": "十全十美",
       "title_en": "Hang Ten",
       "characters": [],
       "description": "After a confrontation with Floyd and Debra in their apartment, which results in their deaths, Trevor takes Wade to the Vanilla Unicorn strip club, which he decides to take over.",
@@ -5139,7 +5328,13 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "十全十美",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "十趾悬空",
+        "十趾懸空"
+      ]
     },
     "surveying_the_score": {
       "script_id": null,
@@ -5147,7 +5342,7 @@
       "kind": "story",
       "mission_number": 51,
       "name": "Surveying the Score",
-      "title_zh": "Surveying the Score",
+      "title_zh": "探路踩点",
       "title_en": "Surveying the Score",
       "characters": [],
       "description": "Michael, Franklin, Trevor, and Lester scout out the Union Depository Tower in preparation for their ultimate robbery.",
@@ -5228,7 +5423,13 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "劫前探路",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "勘察大干一票",
+        "劫前探路"
+      ]
     },
     "bury_the_hatchet": {
       "script_id": null,
@@ -5236,7 +5437,7 @@
       "kind": "story",
       "mission_number": 52,
       "name": "Bury the Hatchet",
-      "title_zh": "Bury the Hatchet",
+      "title_zh": "真相大白",
       "title_en": "Bury the Hatchet",
       "characters": [],
       "description": "Trevor loses his trust in Michael after discovering the truth about what went down in Ludendorff nine years prior, and abandons him to the mercy of the Los Santos Triads.",
@@ -5297,7 +5498,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "真相大白",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "pack_man": {
       "script_id": null,
@@ -5305,7 +5508,7 @@
       "kind": "story",
       "mission_number": 53,
       "name": "Pack Man",
-      "title_zh": "Pack Man",
+      "title_zh": "排除万难",
       "title_en": "Pack Man",
       "characters": [],
       "description": "After stealing the final car on Devin Weston's list, Franklin, Trevor, and Lamar attempt to deliver all the cars to Paleto Bay, despite the police's efforts to stop them.",
@@ -5366,7 +5569,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "排除萬難",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "fresh_meat": {
       "script_id": null,
@@ -5374,7 +5579,7 @@
       "kind": "story",
       "mission_number": 54,
       "name": "Fresh Meat",
-      "title_zh": null,
+      "title_zh": "任人宰割",
       "title_en": "Fresh Meat",
       "characters": [],
       "description": "Franklin must find and rescue Michael from the Triads before they kill him.",
@@ -5455,7 +5660,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "任人宰割",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "cleaning_out_the_bureau": {
       "script_id": null,
@@ -5463,7 +5670,7 @@
       "kind": "story",
       "mission_number": 55,
       "name": "Cleaning out the Bureau",
-      "title_zh": "Cleaning out the Bureau",
+      "title_zh": "FIB清洁工",
       "title_en": "Cleaning out the Bureau",
       "characters": [],
       "description": "Michael and Lester follow a janitor back to his house and steal his ID card in preparation for an upcoming job for Steve Haines: to break into the FIB Headquarters.",
@@ -5524,7 +5731,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "FIB清潔工",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "architect_s_plans": {
       "script_id": null,
@@ -5532,7 +5741,7 @@
       "kind": "story",
       "mission_number": 56,
       "name": "Architect's Plans",
-      "title_zh": "Architect's Plans",
+      "title_zh": "建筑蓝图",
       "title_en": "Architect's Plans",
       "characters": [],
       "description": "Franklin must steal the briefcase of architect Chip Peterson containing the blueprints of the FIB Headquarters.",
@@ -5573,7 +5782,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "建築藍圖",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "fire_truck": {
       "script_id": null,
@@ -5581,7 +5792,7 @@
       "kind": "story",
       "mission_number": 57,
       "name": "Fire Truck",
-      "title_zh": null,
+      "title_zh": "消防车",
       "title_en": "Fire Truck",
       "characters": [],
       "description": "Steal a fire truck.",
@@ -5632,7 +5843,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "消防車",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "reuniting_the_family": {
       "script_id": null,
@@ -5640,7 +5853,7 @@
       "kind": "story",
       "mission_number": 58,
       "name": "Reuniting the Family",
-      "title_zh": "Reuniting the Family",
+      "title_zh": "合家团聚",
       "title_en": "Reuniting the Family",
       "characters": [],
       "description": "At Jimmy's advice, Michael decides to reunite the family at Dr. Friedlander's.",
@@ -5681,7 +5894,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "一家團聚",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "the_bureau_raid": {
       "script_id": null,
@@ -5689,7 +5904,7 @@
       "kind": "story",
       "mission_number": 59,
       "name": "The Bureau Raid",
-      "title_zh": "The Bureau Raid",
+      "title_zh": "突袭FIB",
       "title_en": "The Bureau Raid",
       "characters": [],
       "description": "Michael, Franklin, and their accomplices infiltrate the FIB Headquarters to retrieve incriminating information against Steve Haines. Michael seizes the opportunity to delete his own criminal record, destroying Haines' leverage over him. The heist can be performed in two ways: Covert Approach or Roof Approach, based on the player's choice in Architect's Plans.",
@@ -5820,7 +6035,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "突襲FIB",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "FIB突袭",
+        "FIB突襲",
+        "突袭联邦调查局"
+      ]
     },
     "the_wrap_up": {
       "script_id": null,
@@ -5828,7 +6050,7 @@
       "kind": "story",
       "mission_number": 60,
       "name": "The Wrap Up",
-      "title_zh": "The Wrap Up",
+      "title_zh": "十面埋伏",
       "title_en": "The Wrap Up",
       "characters": [],
       "description": "After Michael and Dave Norton are betrayed by Steve Haines during a meeting at the Kortz Center, they become caught in a standoff between the FIB, IAA, and Merryweather. Trevor comes to Michael and Dave's rescue, having decided that he needs Michael alive for the Union Depository heist.",
@@ -5889,7 +6111,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "十面埋伏",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "lamar_down": {
       "script_id": null,
@@ -5897,7 +6121,7 @@
       "kind": "story",
       "mission_number": 61,
       "name": "Lamar Down",
-      "title_zh": "Lamar Down",
+      "title_zh": "兄弟有难",
       "title_en": "Lamar Down",
       "characters": [],
       "description": "Franklin, Michael, and Trevor must work together to save Lamar from the Ballas after he was set up by Stretch. Afterwards, Dave Norton and Steve Haines approach Franklin with a new task.",
@@ -5968,7 +6192,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "兄弟有難",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "拉玛遇险",
+        "拉瑪遇險",
+        "拉玛落难"
+      ]
     },
     "the_ballad_of_rocco": {
       "script_id": null,
@@ -5976,7 +6207,7 @@
       "kind": "story",
       "mission_number": 62,
       "name": "The Ballad of Rocco",
-      "title_zh": "The Ballad of Rocco",
+      "title_zh": "洛可的挽歌",
       "title_en": "The Ballad of Rocco",
       "characters": [],
       "description": "Michael must chase and kill Rocco Pelosi and his accomplice after they attacked Solomon Richards. Afterwards, Solomon calls Michael back to the studio for a surprise.",
@@ -6035,7 +6266,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "洛科的故事",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "legal_trouble": {
       "script_id": null,
@@ -6043,7 +6276,7 @@
       "kind": "story",
       "mission_number": 63,
       "name": "Legal Trouble",
-      "title_zh": "Legal Trouble",
+      "title_zh": "法律纠纷",
       "title_en": "Legal Trouble",
       "characters": [],
       "description": "When Devin Weston attempts to have the film studio closed, threatening the end of production for the film he and Solomon have been making, Michael chases Weston's assistant to retrieve the film reel, with unforeseen consequences.",
@@ -6114,7 +6347,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "法律問題",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "meltdown": {
       "script_id": null,
@@ -6122,7 +6357,7 @@
       "kind": "story",
       "mission_number": 64,
       "name": "Meltdown",
-      "title_zh": null,
+      "title_zh": "崩溃危机",
       "title_en": "Meltdown",
       "characters": [],
       "description": "Michael and Jimmy attend the premiere of Meltdown. However, Devin Weston arrives to tell Michael that he sent a Merryweather platoon to murder his family as revenge for interfering with his plans, forcing Michael to go and rescue them.",
@@ -6193,7 +6428,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "崩潰危機",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "planning_the_big_score": {
       "script_id": null,
@@ -6201,7 +6438,7 @@
       "kind": "story",
       "mission_number": 65,
       "name": "Planning the Big Score",
-      "title_zh": "Planning the Big Score",
+      "title_zh": "作案计划",
       "title_en": "Planning the Big Score",
       "characters": [],
       "description": "Michael, Trevor, Franklin, and Lester choose the approach and crew for their upcoming robbery of the Union Depository.",
@@ -6230,7 +6467,14 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "walkthrough_only"
-      }
+      },
+      "title_zh_hant": "劫前谋划",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "大干一票计划",
+        "大干一票（计划）",
+        "大幹一票計劃"
+      ]
     },
     "stingers": {
       "script_id": null,
@@ -6238,7 +6482,7 @@
       "kind": "story",
       "mission_number": 66,
       "name": "Stingers",
-      "title_zh": "Stingers",
+      "title_zh": "胎刺",
       "title_en": "Stingers",
       "characters": [],
       "description": "Steal a Police Transporter from the South Los Santos police station.",
@@ -6289,7 +6533,13 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "偷竊胎刺",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "偷窃胎刺",
+        "钉刺带"
+      ]
     },
     "gauntlet": {
       "script_id": null,
@@ -6297,7 +6547,7 @@
       "kind": "story",
       "mission_number": 67,
       "name": "Gauntlet",
-      "title_zh": null,
+      "title_zh": "铁腕",
       "title_en": "Gauntlet",
       "characters": [],
       "description": "Steal and modify 3 Bravado Gauntlets.",
@@ -6358,7 +6608,13 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "鐵腕",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "铁腕车",
+        "鐵腕車"
+      ]
     },
     "driller": {
       "script_id": null,
@@ -6366,7 +6622,7 @@
       "kind": "story",
       "mission_number": 68,
       "name": "Driller",
-      "title_zh": "Driller",
+      "title_zh": "钻孔机",
       "title_en": "Driller",
       "characters": [],
       "description": "Steal a driller from a warehouse in La Mesa.",
@@ -6417,7 +6673,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "鑽洞機",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "钻机",
+        "鑽機",
+        "钻洞机"
+      ]
     },
     "sidetracked": {
       "script_id": null,
@@ -6425,7 +6688,7 @@
       "kind": "story",
       "mission_number": 69,
       "name": "Sidetracked",
-      "title_zh": "Sidetracked",
+      "title_zh": "偏离正轨",
       "title_en": "Sidetracked",
       "characters": [],
       "description": "Steal a train in the Grand Senora Desert.",
@@ -6476,7 +6739,13 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "偏離正軌",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "偏离轨道",
+        "大干一票转移目标"
+      ]
     },
     "the_big_score": {
       "script_id": null,
@@ -6484,7 +6753,7 @@
       "kind": "story",
       "mission_number": 70,
       "name": "The Big Score",
-      "title_zh": null,
+      "title_zh": "大干一票",
       "title_en": "The Big Score",
       "characters": [],
       "description": "Michael, Trevor, Franklin, Lester, and their accomplices steal four tons of gold bullion from the Union Depository Tower, escaping from the police and Merryweather. The heist can be performed in two ways: Subtle Approach or Obvious Approach, based on the player's choice in Planning the Big Score.",
@@ -6585,7 +6854,14 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "大幹一票",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "联合储蓄劫案",
+        "聯合儲蓄劫案",
+        "最后一票"
+      ]
     },
     "something_sensible": {
       "script_id": null,
@@ -6593,7 +6869,7 @@
       "kind": "story",
       "mission_number": 71,
       "name": "Something Sensible",
-      "title_zh": "Something Sensible",
+      "title_zh": "明智之举",
       "title_en": "Something Sensible",
       "characters": [],
       "description": "Franklin must chase and kill Trevor for Steve Haines. (choosing Ending A)",
@@ -6634,7 +6910,15 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "明智之舉",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "结局 A",
+        "結局 A",
+        "A结局",
+        "A結局"
+      ]
     },
     "the_time_s_come": {
       "script_id": null,
@@ -6642,7 +6926,7 @@
       "kind": "story",
       "mission_number": 72,
       "name": "The Time's Come",
-      "title_zh": "The Time's Come",
+      "title_zh": "因果循环",
       "title_en": "The Time's Come",
       "characters": [],
       "description": "Franklin must chase and kill Michael for Devin Weston. (choosing Ending B)",
@@ -6695,7 +6979,15 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "因果循環",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "结局 B",
+        "結局 B",
+        "B结局",
+        "B結局"
+      ]
     },
     "the_third_way": {
       "script_id": null,
@@ -6703,7 +6995,7 @@
       "kind": "story",
       "mission_number": 73,
       "name": "The Third Way",
-      "title_zh": "The Third Way",
+      "title_zh": "第三条路",
       "title_en": "The Third Way",
       "characters": [],
       "description": "Franklin, Michael, and Trevor must survive an onslaught from the FIB and Merryweather with Lamar and Lester's help, before splitting up to eliminate their remaining enemies: Wei Cheng, Stretch, Steve Haines, and Devin Weston. (choosing Ending C)",
@@ -6890,7 +7182,17 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "第三條路",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "结局 C",
+        "結局 C",
+        "C结局",
+        "C結局",
+        "难以抉择",
+        "難以抉擇"
+      ]
     },
     "the_good_husband": {
       "script_id": null,
@@ -6898,7 +7200,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "The Good Husband",
-      "title_zh": "The Good Husband",
+      "title_zh": "模范丈夫",
       "title_en": "The Good Husband",
       "characters": [],
       "description": "Amanda calls Michael, telling him she is in police custody after a misunderstanding at Didier Sachs, and asks for him to rescue her.",
@@ -6919,7 +7221,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "好丈夫",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "doting_dad": {
       "script_id": null,
@@ -6927,7 +7231,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "Doting Dad",
-      "title_zh": "Doting Dad",
+      "title_zh": "爱女心切",
       "title_en": "Doting Dad",
       "characters": [],
       "description": "Tracey calls Michael, telling him she is being followed by a creepy guy, and asks for help.",
@@ -6956,7 +7260,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "walkthrough_only"
-      }
+      },
+      "title_zh_hant": "愛女心切",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "parenting_101": {
       "script_id": null,
@@ -6964,7 +7270,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "Parenting 101",
-      "title_zh": "Parenting 101",
+      "title_zh": "家教入门",
       "title_en": "Parenting 101",
       "characters": [],
       "description": "Jimmy calls Michael, telling him he has been kidnapped by internet geeks he had been \"trolling\", and asks for help.",
@@ -6993,7 +7299,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "walkthrough_only"
-      }
+      },
+      "title_zh_hant": "一百零一次家長指導",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "chaos": {
       "script_id": null,
@@ -7001,7 +7309,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "Chaos",
-      "title_zh": "Chaos",
+      "title_zh": "混乱",
       "title_en": "Chaos",
       "characters": [],
       "description": "First Dr. Friedlander session.",
@@ -7022,7 +7330,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "人格分裂",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "evil": {
       "script_id": null,
@@ -7030,7 +7340,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "Evil",
-      "title_zh": "Evil",
+      "title_zh": "罪恶",
       "title_en": "Evil",
       "characters": [],
       "description": "Second Dr. Friedlander session.",
@@ -7051,7 +7361,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "惡貫滿盈",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "negativity": {
       "script_id": null,
@@ -7059,7 +7371,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "Negativity",
-      "title_zh": "Negativity",
+      "title_zh": "消极情绪",
       "title_en": "Negativity",
       "characters": [],
       "description": "First phone session with Dr. Friedlander.",
@@ -7080,7 +7392,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "心煩意亂",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "fucked_up": {
       "script_id": null,
@@ -7088,7 +7402,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "Fucked Up",
-      "title_zh": "Fucked Up",
+      "title_zh": "一团乱麻",
       "title_en": "Fucked Up",
       "characters": [],
       "description": "Second phone session with Dr. Friedlander.",
@@ -7109,7 +7423,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "每下愈況",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "abandonment_issues": {
       "script_id": null,
@@ -7117,7 +7433,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "Abandonment Issues",
-      "title_zh": "Abandonment Issues",
+      "title_zh": "临阵脱逃",
       "title_en": "Abandonment Issues",
       "characters": [],
       "description": "Last Dr. Friedlander session. After the cutscene, Michael must choose whether to kill or let Friedlander go.",
@@ -7138,7 +7454,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "拋戈棄甲",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "the_multi_target_assassination": {
       "script_id": null,
@@ -7146,7 +7464,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "The Multi Target Assassination",
-      "title_zh": "The Multi Target Assassination",
+      "title_zh": "多重暗杀行动",
       "title_en": "The Multi Target Assassination",
       "characters": [],
       "description": "Kill four jurors across Los Santos that are going to be part of a lawsuit against Redwood Cigarettes.",
@@ -7227,7 +7545,23 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "多重暗殺行動",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "多目标暗杀",
+        "多目標暗殺"
+      ],
+      "stock_guide": [
+        {
+          "timing": "任务前",
+          "action": "从 LCN 买入 Debonaire（DEB）。"
+        },
+        {
+          "timing": "任务后",
+          "action": "DEB 上涨后卖出，观察 Redwood（RWC）下跌和回升。"
+        }
+      ]
     },
     "the_vice_assassination": {
       "script_id": null,
@@ -7235,7 +7569,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "The Vice Assassination",
-      "title_zh": "The Vice Assassination",
+      "title_zh": "罪恶暗杀行动",
       "title_en": "The Vice Assassination",
       "characters": [],
       "description": "Kill Jackson Skinner, the CEO of Facade, when he arrives to meet with a prostitute.",
@@ -7276,7 +7610,23 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "兇殘暗殺行動",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "凶残暗杀",
+        "副总裁暗杀"
+      ],
+      "stock_guide": [
+        {
+          "timing": "任务前",
+          "action": "如 BAWSAQ 可用，买入 Fruit（FRT）。"
+        },
+        {
+          "timing": "任务后",
+          "action": "FRT 上涨后卖出，观察 Facade（FAC）下跌和回升。"
+        }
+      ]
     },
     "assassin_bus": {
       "script_id": "assassin_bus",
@@ -7284,7 +7634,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "The Bus Assassination",
-      "title_zh": "巴士暗杀 / The Bus Assassination",
+      "title_zh": "巴士暗杀行动",
       "title_en": "The Bus Assassination",
       "characters": [],
       "description": "Kill Isaac Penny, a venture capitalist who plans to take a controlling stake in the Vapid Motor Company, by posing as a bus driver and waiting for him to get on.",
@@ -7318,15 +7668,11 @@
       "stock_guide": [
         {
           "timing": "任务前",
-          "action": "不要为本任务提前买入 Vapid（VAP）股票。"
+          "action": "先留现金，避免抢在任务前买入 Vapid。"
         },
         {
           "timing": "任务后",
-          "action": "任务完成后观察 Vapid 股价下跌，在低位分批买入；等待价格回升后卖出。"
-        },
-        {
-          "timing": "风险提示",
-          "action": "股价与回升幅度会受游戏版本、存档进度及等待时间影响；先手动存档并观察市场，不保证固定收益。"
+          "action": "如 BAWSAQ 可用，等待 Vapid（VAP）下跌后买入，回升后按游戏报价卖出。"
         }
       ],
       "gold_medal_criteria": [
@@ -7342,7 +7688,13 @@
         "gold_medal_applicability": "listed",
         "tips": "sourced",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "巴士暗殺行動",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "巴士暗杀",
+        "公交车暗杀"
+      ]
     },
     "the_construction_assassination": {
       "script_id": null,
@@ -7350,7 +7702,7 @@
       "kind": "side",
       "mission_number": null,
       "name": "The Construction Assassination",
-      "title_zh": "The Construction Assassination",
+      "title_zh": "工地暗杀行动",
       "title_en": "The Construction Assassination",
       "characters": [],
       "description": "Fight your way through the Mile High Club to reach and kill real estate developer Enzo Bonelli.",
@@ -7391,7 +7743,23 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "工地暗殺行動",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表",
+      "aliases": [
+        "工地暗杀",
+        "建筑工地暗杀"
+      ],
+      "stock_guide": [
+        {
+          "timing": "任务前",
+          "action": "从 LCN 买入 GoldCoast（GCD）。"
+        },
+        {
+          "timing": "任务后",
+          "action": "GCD 涨后分批查看，按存档实际报价决定卖出时机。"
+        }
+      ]
     },
     "what_lies_beneath": {
       "script_id": null,
@@ -7399,7 +7767,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "What Lies Beneath",
-      "title_zh": "What Lies Beneath",
+      "title_zh": "真相浮现",
       "title_en": "What Lies Beneath",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Watch the cutscene and decide Abigail's fate.",
@@ -7434,7 +7802,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "walkthrough_only"
-      }
+      },
+      "title_zh_hant": "真相大白",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "grass_roots_trevor": {
       "script_id": null,
@@ -7442,7 +7812,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Grass Roots - Trevor",
-      "title_zh": null,
+      "title_zh": "烟草战士：崔佛",
       "title_en": "Grass Roots - Trevor",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Defeat the waves of clowns using an Assault Shotgun .",
@@ -7463,7 +7833,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "哈草戰士-崔佛",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "grass_roots_franklin": {
       "script_id": null,
@@ -7471,7 +7843,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Grass Roots - Franklin",
-      "title_zh": null,
+      "title_zh": "烟草战士：富兰克林",
       "title_en": "Grass Roots - Franklin",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Simply watch the cutscene.",
@@ -7492,7 +7864,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "哈草戰士-富蘭克林",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "grass_roots_the_pickup": {
       "script_id": null,
@@ -7500,7 +7874,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Grass Roots - The Pickup",
-      "title_zh": null,
+      "title_zh": "烟草战士：寻草历险",
       "title_en": "Grass Roots - The Pickup",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Deliver the truck to Barry's apartment without attracting the police.",
@@ -7521,7 +7895,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "哈草戰士-尋草歷險",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "grass_roots_the_drag": {
       "script_id": null,
@@ -7529,7 +7905,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Grass Roots - The Drag",
-      "title_zh": null,
+      "title_zh": "烟草战士：连拖带拉",
       "title_en": "Grass Roots - The Drag",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Tow the vehicle to Barry's apartment.",
@@ -7550,7 +7926,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "哈草戰士-連拖帶拉",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "grass_roots_the_smoke_in": {
       "script_id": null,
@@ -7558,7 +7936,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Grass Roots - The Smoke-In",
-      "title_zh": null,
+      "title_zh": "烟草战士：烟消云散",
       "title_en": "Grass Roots - The Smoke-In",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Just go to Los Santos City Hall .",
@@ -7579,7 +7957,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "哈草戰士-煙消雲散",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "paparazzo_the_sex_tape": {
       "script_id": null,
@@ -7587,7 +7967,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Paparazzo - The Sex Tape",
-      "title_zh": "Paparazzo - The Sex Tape",
+      "title_zh": "狗仔队：性爱录像",
       "title_en": "Paparazzo - The Sex Tape",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Escape from Poppy Mitchell after catching her in a very compromising situation.",
@@ -7656,7 +8036,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "狗仔-性愛影片",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "paparazzo_the_partnership": {
       "script_id": null,
@@ -7664,7 +8046,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Paparazzo - The Partnership",
-      "title_zh": "Paparazzo - The Partnership",
+      "title_zh": "狗仔队：合作伙伴",
       "title_en": "Paparazzo - The Partnership",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Simply watch the cutscene.",
@@ -7685,7 +8067,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "狗仔-合作關系",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "paparazzo_the_meltdown": {
       "script_id": null,
@@ -7693,7 +8077,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Paparazzo - The Meltdown",
-      "title_zh": "Paparazzo - The Meltdown",
+      "title_zh": "狗仔队：酒后驾驶",
       "title_en": "Paparazzo - The Meltdown",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Chase Poppy Mitchell and take a photo of her while she is being arrested.",
@@ -7750,7 +8134,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "狗仔-酒後駕駛",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "paparazzo_the_highness": {
       "script_id": null,
@@ -7758,7 +8144,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Paparazzo - The Highness",
-      "title_zh": "Paparazzo - The Highness",
+      "title_zh": "狗仔队：皇室丑闻",
       "title_en": "Paparazzo - The Highness",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Take a photo of Princess Georgina while she is collecting drugs.",
@@ -7827,7 +8213,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "狗仔-皇室醜聞",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "paparazzo_reality_check": {
       "script_id": null,
@@ -7835,7 +8223,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Paparazzo - Reality Check",
-      "title_zh": "Paparazzo - Reality Check",
+      "title_zh": "狗仔队：恩断义绝",
       "title_en": "Paparazzo - Reality Check",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Decide Beverly's fate.",
@@ -7876,7 +8264,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "狗仔-翻臉不認人",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "josef": {
       "script_id": null,
@@ -7884,7 +8274,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Josef",
-      "title_zh": "Josef",
+      "title_zh": "民兵边境巡逻队",
       "title_en": "Josef",
       "characters": [],
       "description": "style=\"background: #fea252; border: solid black; color:white;\"| The Civil Border Patrol",
@@ -7905,7 +8295,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "民兵邊境巡邏隊",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "an_american_welcome": {
       "script_id": null,
@@ -7913,7 +8305,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "An American Welcome",
-      "title_zh": "An American Welcome",
+      "title_zh": "美国欢迎你",
       "title_en": "An American Welcome",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Stop all three suspects before they get away.",
@@ -7992,7 +8384,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "美國歡迎您",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "minute_man_blues": {
       "script_id": null,
@@ -8000,7 +8394,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Minute Man Blues",
-      "title_zh": "Minute Man Blues",
+      "title_zh": "拨乱反正",
       "title_en": "Minute Man Blues",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Kill Joe and Josef.",
@@ -8043,7 +8437,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "gold_only"
-      }
+      },
+      "title_zh_hant": "撥亂反正",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "fair_game": {
       "script_id": null,
@@ -8051,7 +8447,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Fair Game",
-      "title_zh": "Fair Game",
+      "title_zh": "公平竞争",
       "title_en": "Fair Game",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Follow Cletus's instructions and kill all the necessary deer .",
@@ -8094,7 +8490,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "gold_only"
-      }
+      },
+      "title_zh_hant": "公平競爭",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "liquidity_risk": {
       "script_id": null,
@@ -8102,7 +8500,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Liquidity Risk",
-      "title_zh": "Liquidity Risk",
+      "title_zh": "入水风险",
       "title_en": "Liquidity Risk",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Free fall from a Cargo Plane on a Blazer .",
@@ -8171,7 +8569,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "水上風險",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "targeted_risk": {
       "script_id": null,
@@ -8179,7 +8579,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Targeted Risk",
-      "title_zh": "Targeted Risk",
+      "title_zh": "定向风险",
       "title_en": "Targeted Risk",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Free fall from the Maze Bank Tower on a moving Flatbed .",
@@ -8236,7 +8636,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "目標風險",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "uncalculated_risk": {
       "script_id": null,
@@ -8244,7 +8646,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Uncalculated Risk",
-      "title_zh": "Uncalculated Risk",
+      "title_zh": "低估风险",
       "title_en": "Uncalculated Risk",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Follow the dog and watch the cutscene.",
@@ -8297,7 +8699,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "低估風險",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "accepting_the_truth": {
       "script_id": null,
@@ -8305,7 +8709,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Accepting the Truth",
-      "title_zh": "Accepting the Truth",
+      "title_zh": "接受真理",
       "title_en": "Accepting the Truth",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Just enter the building and watch the cutscene.",
@@ -8326,7 +8730,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "接受真理",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "assuming_the_truth": {
       "script_id": null,
@@ -8334,7 +8740,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Assuming the Truth",
-      "title_zh": "Assuming the Truth",
+      "title_zh": "质疑真理",
       "title_en": "Assuming the Truth",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Deliver five vehicles to a garage in Hillcrest Ridge Access Road , Vinewood Hills .",
@@ -8355,7 +8761,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "質疑真理",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "chasing_the_truth": {
       "script_id": null,
@@ -8363,7 +8771,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Chasing the Truth",
-      "title_zh": "Chasing the Truth",
+      "title_zh": "寻求真理",
       "title_en": "Chasing the Truth",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Find three items using the Digiscanner .",
@@ -8396,7 +8804,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "gold_only"
-      }
+      },
+      "title_zh_hant": "探索真理",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "bearing_the_truth": {
       "script_id": null,
@@ -8404,7 +8814,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Bearing the Truth",
-      "title_zh": "Bearing the Truth",
+      "title_zh": "背负真理",
       "title_en": "Bearing the Truth",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Buy and wear the Epsilon Robes for ten cumulative days.",
@@ -8425,7 +8835,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "背負真理",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "delivering_the_truth": {
       "script_id": null,
@@ -8433,7 +8845,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Delivering the Truth",
-      "title_zh": "Delivering the Truth",
+      "title_zh": "传递真理",
       "title_en": "Delivering the Truth",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Deliver the Velum to Jimmy Boston in Sandy Shores Airfield .",
@@ -8508,7 +8920,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "傳遞真理",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "exercising_the_truth": {
       "script_id": null,
@@ -8516,7 +8930,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Exercising the Truth",
-      "title_zh": "Exercising the Truth",
+      "title_zh": "实践真理",
       "title_en": "Exercising the Truth",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Run five miles throughout the desert.",
@@ -8537,7 +8951,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "實踐真理",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "unknowing_the_truth": {
       "script_id": null,
@@ -8545,7 +8961,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Unknowing the Truth",
-      "title_zh": "Unknowing the Truth",
+      "title_zh": "模糊真理",
       "title_en": "Unknowing the Truth",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Follow or betray the Epsilon Program.",
@@ -8632,7 +9048,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "模糊真理",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "closing_the_deal": {
       "script_id": null,
@@ -8640,7 +9058,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Closing the Deal",
-      "title_zh": "Closing the Deal",
+      "title_zh": "谈判结束",
       "title_en": "Closing the Deal",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Intimidate Lenny Avery.",
@@ -8709,7 +9127,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "終結對手",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "surreal_estate": {
       "script_id": null,
@@ -8717,7 +9137,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Surreal Estate",
-      "title_zh": "Surreal Estate",
+      "title_zh": "骗保房产",
       "title_en": "Surreal Estate",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Burn down Josh's mansion.",
@@ -8798,7 +9218,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "詐騙保險",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "breach_of_contract": {
       "script_id": null,
@@ -8806,7 +9228,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Breach of Contract",
-      "title_zh": "Breach of Contract",
+      "title_zh": "背信弃义",
       "title_en": "Breach of Contract",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Decide Josh's fate.",
@@ -8857,7 +9279,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "背信棄義",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "exercising_demons_franklin": {
       "script_id": null,
@@ -8865,7 +9289,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Exercising Demons - Franklin",
-      "title_zh": null,
+      "title_zh": "魔鬼教练：富兰克林",
       "title_en": "Exercising Demons - Franklin",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Beat Mary-Ann in a triathlon.",
@@ -8886,7 +9310,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "魔鬼鍛鍊：富蘭克林",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "exercising_demons_trevor": {
       "script_id": null,
@@ -8894,7 +9320,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Exercising Demons - Trevor",
-      "title_zh": null,
+      "title_zh": "魔鬼教练：崔佛",
       "title_en": "Exercising Demons - Trevor",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Beat Mary-Ann in a bike race.",
@@ -8915,7 +9341,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "魔鬼鍛鍊：崔佛",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "damaged_goods": {
       "script_id": null,
@@ -8923,7 +9351,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Damaged Goods",
-      "title_zh": null,
+      "title_zh": "再爱我一次",
       "title_en": "Damaged Goods",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Bring the Deludamol van back to Trevor's trailer.",
@@ -9012,7 +9440,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "walkthrough_only"
-      }
+      },
+      "title_zh_hant": "二度拋棄",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "vinewood_souvenirs_willie": {
       "script_id": null,
@@ -9020,7 +9450,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Vinewood Souvenirs - Willie",
-      "title_zh": "Vinewood Souvenirs - Willie",
+      "title_zh": "好麦坞纪念品：威利",
       "title_en": "Vinewood Souvenirs - Willie",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Steal Willie's gold tooth.",
@@ -9101,7 +9531,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "好麥塢紀念品：威利",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "vinewood_souvenirs_tyler": {
       "script_id": null,
@@ -9109,7 +9541,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Vinewood Souvenirs - Tyler",
-      "title_zh": "Vinewood Souvenirs - Tyler",
+      "title_zh": "好麦坞纪念品：泰勒",
       "title_en": "Vinewood Souvenirs - Tyler",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Steal Tyler's swim trunks.",
@@ -9178,7 +9610,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "好麥塢紀念品：泰勒",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "vinewood_souvenirs_kerry": {
       "script_id": null,
@@ -9186,7 +9620,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Vinewood Souvenirs - Kerry",
-      "title_zh": "Vinewood Souvenirs - Kerry",
+      "title_zh": "好麦坞纪念品：凯莉",
       "title_en": "Vinewood Souvenirs - Kerry",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Steal Kerry's dog's collar.",
@@ -9245,7 +9679,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "好麥塢紀念品：凱莉",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "vinewood_souvenirs_mark": {
       "script_id": null,
@@ -9253,7 +9689,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Vinewood Souvenirs - Mark",
-      "title_zh": "Vinewood Souvenirs - Mark",
+      "title_zh": "好麦坞纪念品：马克",
       "title_en": "Vinewood Souvenirs - Mark",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Steal Mark's golf club .",
@@ -9326,7 +9762,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "好麥塢紀念品：馬克",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "vinewood_souvenirs_al_di_napoli": {
       "script_id": null,
@@ -9334,7 +9772,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Vinewood Souvenirs - Al Di Napoli",
-      "title_zh": "Vinewood Souvenirs - Al Di Napoli",
+      "title_zh": "好麦坞纪念品：拿波利",
       "title_en": "Vinewood Souvenirs - Al Di Napoli",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Kidnap Al Di Napoli .",
@@ -9413,7 +9851,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "好麥塢紀念品：拿波里",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "vinewood_souvenirs_the_last_act": {
       "script_id": null,
@@ -9421,7 +9861,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Vinewood Souvenirs - The Last Act",
-      "title_zh": "Vinewood Souvenirs - The Last Act",
+      "title_zh": "好麦坞纪念品：完结",
       "title_en": "Vinewood Souvenirs - The Last Act",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Decide Al Di Napoli's fate.",
@@ -9490,7 +9930,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "好麥塢紀念品：完結",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "the_final_frontier": {
       "script_id": null,
@@ -9498,7 +9940,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "The Final Frontier",
-      "title_zh": "The Final Frontier",
+      "title_zh": "冲向外太空",
       "title_en": "The Final Frontier",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| Simply watch the cutscene.",
@@ -9519,7 +9961,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "航向未知",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "pulling_another_favor": {
       "script_id": null,
@@ -9527,7 +9971,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Pulling Another Favor",
-      "title_zh": "Pulling Another Favor",
+      "title_zh": "牵拖人情（二）",
       "title_en": "Pulling Another Favor",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\"| After Pulling Favors",
@@ -9596,7 +10040,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "牽拖人生二",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "pulling_favors_again": {
       "script_id": null,
@@ -9604,7 +10050,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Pulling Favors Again",
-      "title_zh": "Pulling Favors Again",
+      "title_zh": "牵拖人情（三）",
       "title_en": "Pulling Favors Again",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\" valign=\"middle\"| Tow the vehicle to Glass Heroes Auto Repairs .",
@@ -9691,7 +10137,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "牽拖人生三",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "still_pulling_favors": {
       "script_id": null,
@@ -9699,7 +10147,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Still Pulling Favors",
-      "title_zh": "Still Pulling Favors",
+      "title_zh": "牵拖人情（四）",
       "title_en": "Still Pulling Favors",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\" valign=\"middle\"| Tow the vehicle to the Auto Exotic Garage",
@@ -9780,7 +10228,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "牽拖人生四",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "pulling_one_last_favor": {
       "script_id": null,
@@ -9788,7 +10238,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Pulling One Last Favor",
-      "title_zh": "Pulling One Last Favor",
+      "title_zh": "牵拖人情（五）",
       "title_en": "Pulling One Last Favor",
       "characters": [],
       "description": "style=\"background: gray; border: solid black; color:white;\" valign=\"middle\"| Tow the vehicle back to LSPD Auto Impound .",
@@ -9863,7 +10313,9 @@
         "gold_medal_applicability": "listed",
         "tips": "not_compiled",
         "summary_status": "walkthrough_and_gold"
-      }
+      },
+      "title_zh_hant": "牽拖人生五",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     },
     "magenta": {
       "script_id": null,
@@ -9871,7 +10323,7 @@
       "kind": "strangers_and_freaks",
       "mission_number": null,
       "name": "Magenta",
-      "title_zh": "Magenta",
+      "title_zh": "洋红",
       "title_en": "Magenta",
       "characters": [],
       "description": "style=\"background: #6db7d1; border: solid black; color:white;\"| Magenta 1",
@@ -9892,7 +10344,9 @@
         "gold_medal_applicability": "unknown_from_source",
         "tips": "not_compiled",
         "summary_status": "catalog_only"
-      }
+      },
+      "title_zh_hant": "洋紅",
+      "title_zh_source": "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
     }
   }
 }

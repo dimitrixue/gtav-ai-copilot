@@ -168,7 +168,12 @@ def main() -> int:
         "output_counts": output_counts,
         "policy": "The source list may include unlicensed repositories. Do not redistribute their payloads without checking their current license terms.",
     }
-    write_json(DATA_DIR / "sources_manifest.json", manifest)
+    manifest_path = DATA_DIR / "sources_manifest.json"
+    if manifest_path.is_file():
+        recorded = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if "story_assets" in recorded:
+            manifest["story_assets"] = recorded["story_assets"]
+    write_json(manifest_path, manifest)
     print(json.dumps(output_counts, ensure_ascii=False, indent=2))
     return 0
 

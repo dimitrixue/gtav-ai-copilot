@@ -1,15 +1,18 @@
-"""Generate and validate `data_kb/mission_strategies_zh.json` from verified mission flows and gameplay mechanics."""
+"""Build Chinese story knowledge and optionally export the shared format."""
 
 from __future__ import annotations
 
+import argparse
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 
 COPILOT_ROOT = Path(__file__).resolve().parents[1]
 MISSIONS_KB_PATH = COPILOT_ROOT / "data_kb" / "missions_kb.json"
-OUT_PATH = COPILOT_ROOT / "data_kb" / "mission_strategies_zh.json"
+DATA_DIR = MISSIONS_KB_PATH.parent
+OUT_PATH = DATA_DIR / "story_knowledge.json"
 
 
 def _s(
@@ -1263,19 +1266,153 @@ def _batch_act3_and_bureau() -> dict[str, dict[str, Any]]:
     }
 
 
-def main() -> int:
-    data = {
-        "schema_version": 1,
-        "language": "zh-CN",
-        "attribution": "Compiled from GTA Wiki (CC BY-SA), root-cause/v-decompiled-scripts index, and concise player-tested GTA V tactical strategies.",
-        "missions": {
-            **_batch_early_story(),
-            **_batch_mid_story(),
-            **_batch_act3_and_bureau(),
-        },
+def _read(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _write(path: Path, data: Any) -> None:
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def _chapter(mission_number: int) -> int:
+    return 1 + sum(mission_number > cutoff for cutoff in (15, 29, 43, 52, 64))
+
+
+def build_story_knowledge() -> dict[str, Any]:
+    catalog = _read(MISSIONS_KB_PATH)["missions"]
+    imported = _read(DATA_DIR / "story_walkthroughs.json")
+    strategies = {**_batch_early_story(), **_batch_mid_story(), **_batch_act3_and_bureau()}
+    missions = {}
+    for key, walkthrough in imported["missions"].items():
+        entry = catalog.get(key, {})
+        strategy = strategies.get(key, {})
+        primary_title = entry.get("title_zh") or walkthrough["title_zh"]
+        aliases = dict.fromkeys([
+            *entry.get("aliases", []), *walkthrough.get("aliases", []), walkthrough.get("title_zh_hant"),
+            strategy.get("title_zh"),
+        ])
+        chapter = _chapter(entry["mission_number"]) if entry.get("kind") == "story" else None
+        missions[key] = {
+            **walkthrough,
+            "title_zh": primary_title,
+            "aliases": [alias for alias in aliases if alias and alias != primary_title],
+            "chapter": chapter,
+            "stages": walkthrough.get("stages") or strategy.get("stages", []),
+            "stuck_fixes": strategy.get("stuck_fixes", []),
+        }
+    ids = {item["id"]: item for item in missions.values()}
+    for item in missions.values():
+        if item["chapter"] is None:
+            prereq_chapters = [ids.get(prereq, {}).get("chapter") or 1 for prereq in item.get("prereq", [])]
+            item["chapter"] = max(prereq_chapters, default=1)
+    missing = {key for key, row in catalog.items() if row["kind"] == "story"} - missions.keys()
+    if missing:
+        raise ValueError(f"Story missions without structured guidance: {sorted(missing)}")
+    cards = _read(DATA_DIR / "story_cards.json")
+    for card in cards:
+        card["chapter"] = min(missions[key]["chapter"] for key in card["mission_keys"] if key in missions)
+    return {**imported, "language": "zh-CN", "missions": missions, "cards": cards}
+
+
+_VIEWPOINT_RELATIVE = re.compile(r"左侧|右侧|左边|右边|左手边|右手边|左转|右转|正前方|身后")
+
+
+def export_standard_pack(data: dict[str, Any], out_dir: Path) -> None:
+    """Use the live mission key or an independently matched stage ID as the objective ID."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    nodes = []
+    for key, mission in data["missions"].items():
+        title = mission["title_zh"]
+        chapter = mission["chapter"]
+        sources = " | ".join(mission.get("sources", []))
+        base = {
+            "node_id": f"gta5_{key}", "chapter": chapter, "objective_ids": [key], "title": title,
+            "source_ref": sources,
+        }
+        nodes.append({
+            **base,
+            "hints": {
+                "direction": f"先核对《{title}》的屏幕目标。",
+                "approach": "对照任务字幕和小地图标记，确认目标是否已切换。",
+                "walkthrough": "确认当前角色与屏幕目标。指出卡点或目标文字后，再查看对应阶段步骤。",
+            },
+        })
+        stages = [(step, sources) for step in (mission.get("steps_zh") or mission.get("steps", []))]
+        stages.extend(
+            (step, " | ".join(route.get("sources", [])))
+            for route in mission.get("approaches", {}).values()
+            for step in route.get("steps_zh") or route["steps"]
+        )
+        stages.extend((stage, sources) for stage in mission.get("stages", []) if not mission.get("approaches"))
+        for step, refs in stages:
+            step_id = step.get("id") or f"{key}:{step['stage_id']}"
+            direction = step.get("direction") or step["short_tip"]
+            action = step.get("action") or step["detail"]
+            if not re.search(r"[\u3400-\u9fff]", direction) or _VIEWPOINT_RELATIVE.search(direction + action):
+                continue
+            goal = step.get("objective") or step["label"]
+            completion = step.get("completion") or "确认画面目标更新后重新判断。"
+            nodes.append({
+                **base, "node_id": f"gta5_{step_id}", "objective_ids": [step_id],
+                "title": goal, "source_ref": refs,
+                "hints": {"direction": direction, "approach": action, "walkthrough": f"{action}\n完成标志：{completion}"},
+            })
+    cards = [
+        {**card, "quest_ids": [f"{key}:{card['approach']}" if card.get("approach") else key
+                                for key in card["mission_keys"]],
+         "requires_active_quest": True, "title": card.get("title") or card["tags"][0]}
+        for card in data["cards"]
+    ]
+    _write(out_dir / "story_graph.json", nodes)
+    _write(out_dir / "cards.json", cards)
+
+
+def export_portable_data(data: dict[str, Any], out_dir: Path) -> None:
+    """Export authored localized text and identifiers; keep raw third-party imports in the source repository."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    catalog = _read(MISSIONS_KB_PATH)["missions"]
+    runtime = {}
+    for key, mission in data["missions"].items():
+        record = {field: mission[field] for field in (
+            "id", "name", "title_zh", "title_zh_hant", "aliases", "chapter", "stages", "stuck_fixes",
+            "sources", "sections", "prereq", "fails", "stock_guide", "stock_sources",
+        ) if field in mission}
+        record["gold"] = mission.get("gold_zh", [tip for tip in mission.get("gold", []) if re.search(r"[\u3400-\u9fff]", tip)])
+        record["steps"] = [step for step in (mission.get("steps_zh") or mission.get("steps", []))
+                           if all(re.search(r"[\u3400-\u9fff]", step[field])
+                                  for field in ("objective", "direction", "action", "completion"))]
+        if approaches := mission.get("approaches"):
+            record["approaches"] = {
+                route: {field: value for field, value in detail.items() if field in ("sources", "prereq")}
+                | {"steps": detail.get("steps_zh") or [step for step in detail["steps"]
+                              if re.search(r"[\u3400-\u9fff]", step["action"])]}
+                for route, detail in approaches.items()
+            }
+            record["gold_by_approach"] = mission.get("gold_by_approach_zh", mission.get("gold_by_approach", {}))
+        runtime[key] = record
+    slim_catalog = {
+        key: {field: row[field] for field in ("kind", "title_zh", "title_zh_hant", "title_en", "aliases", "stock_guide")
+              if field in row}
+        for key, row in catalog.items() if key in runtime
     }
-    OUT_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Seeded {len(data['missions'])} missions.")
+    _write(out_dir / "missions_kb.json", {"missions": slim_catalog})
+    _write(out_dir / "story_knowledge.json", {
+        "missions": runtime, "controls_pc": data["controls_pc"], "cards": data["cards"],
+    })
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export-standard", type=Path)
+    parser.add_argument("--export-portable", type=Path)
+    args = parser.parse_args()
+    data = build_story_knowledge()
+    _write(OUT_PATH, data)
+    if args.export_standard:
+        export_standard_pack(data, args.export_standard)
+    if args.export_portable:
+        export_portable_data(data, args.export_portable)
+    print(f"Built {len(data['missions'])} structured walkthroughs and {len(data['cards'])} cards.")
     return 0
 
 

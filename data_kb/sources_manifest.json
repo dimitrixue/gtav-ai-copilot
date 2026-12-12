@@ -63,5 +63,65 @@
       "total": 1378
     }
   },
-  "policy": "The source list may include unlicensed repositories. Do not redistribute their payloads without checking their current license terms."
+  "policy": "The source list may include unlicensed repositories. Do not redistribute their payloads without checking their current license terms.",
+  "story_assets": {
+    "missions_kb.json": {
+      "localization_sources": [
+        "https://gta.fandom.com/zh/wiki/侠盗猎车手V中的任务/中英文对照表"
+      ],
+      "license": "CC BY-SA for GTA Wiki contributions",
+      "notes": "In-game titles and project search aliases; legacy English catalog retains article-level attribution."
+    },
+    "story_walkthroughs.json": {
+      "record_source_field": "missions.*.sources",
+      "archive": "gta5-knowledge-partial.zip",
+      "license_status": "archive redistribution grant not established",
+      "additional_sources": [
+        {
+          "url": "https://www.gamersky.com/z/gta5/handbook/?tag=wap",
+          "license_status": "reference only"
+        },
+        {
+          "url": "https://www.powerpyx.com/gta-v-gold-medals-walkthrough-all-missions/",
+          "license_status": "all rights reserved; facts paraphrased"
+        },
+        {
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3640512922",
+          "license_status": "reference only"
+        },
+        {
+          "url": "https://www.gtaboom.com/gta-5-controls-for-pc-playstation-and-xbox-ec1a/",
+          "license_status": "reference only"
+        }
+      ]
+    },
+    "wanted_escapes.json": {
+      "source_field": "sources",
+      "license_status": "mixed references; archive redistribution grant not established",
+      "references": [
+        {
+          "url": "https://www.grandtheftwiki.com/Wanted_Level_in_GTA_V",
+          "license": "CC BY-SA for site contributions"
+        },
+        {
+          "url": "https://gta.wiki/wiki/Wanted_Level_in_GTA_V",
+          "license": "CC BY-SA for site contributions"
+        },
+        {
+          "url": "https://orcz.com/GTA_V:_Wanted_Level",
+          "license_status": "reference only"
+        }
+      ]
+    },
+    "evasion_spots.json": {
+      "source_file": "world_pois.json",
+      "upstream": "https://github.com/DurtyFree/gta-v-data-dumps",
+      "license_status": "no declared upstream license; keep out of distributable pack"
+    },
+    "collectibles_map.json": {
+      "upstream": "https://github.com/danharper/GTAV",
+      "license": "WTFPL",
+      "coordinate_space": "custom Google Maps tiles, not RAGE world coordinates; disable 3D routing"
+    }
+  }
 }

@@ -411,11 +411,48 @@ class TestOverlayLifecycleAndQuestionPopup(unittest.TestCase):
                     ov._poll_ui_events()
                 text = ov.advice.get("1.0", "end-1c")
                 self.assertIn("当前任务：对照游艇目标确认进度。", text)
-                self.assertIn("已加载候选攻略：Father/Son", text)
+                self.assertIn("已加载候选攻略：其父其子", text)
             finally:
                 ov.close()
 
-    def test_one_star_switches_to_live_navigation_and_clear_restores_analysis(self) -> None:
+    def test_context_candidate_expires_and_correction_preserves_question(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ov = Overlay(settings_path=Path(tmpdir) / "settings.json", enable_windows_hooks=False)
+            try:
+                frame = {"active_mission_script": "family1", "is_mission_active": True}
+                with patch("overlay_copilot.read_telemetry_with_meta", return_value=(frame, 300.0, "stale")):
+                    self.assertEqual(ov.tactical_context()["mission_guide"]["selected_by"], "last_telemetry")
+                with patch("overlay_copilot.read_telemetry_with_meta", return_value=(frame, 300.1, "stale")):
+                    self.assertNotIn("mission_guide", ov.tactical_context())
+                    ov.mission_coordinator.set_player_correction("我在节外生枝")
+                    guide = ov.tactical_context("有其父必有其子怎么翻窗？")["mission_guide"]
+                    self.assertEqual(guide["mission_key"], "armenian3")
+                    self.assertEqual(guide["selected_by"], "player_correction")
+                    self.assertEqual(guide["requested_section"], "entry_route")
+            finally:
+                ov.close()
+
+    def test_cutscene_hides_hud_and_suppresses_explicit_analysis(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            ov = Overlay(settings_path=Path(tmpdir) / "settings.json", enable_windows_hooks=False)
+            try:
+                frame = {"is_cutscene_active": True}
+                with (
+                    patch("overlay_copilot.read_telemetry_with_meta", return_value=(frame, 0.1, "fresh")),
+                    patch("overlay_copilot.push_frame_to_seamless_hub_async"),
+                    patch.object(ov.async_guide, "trigger_question_or_analyze") as analyze,
+                ):
+                    ov.refresh_telemetry()
+                    self.assertEqual(ov.root.state(), "withdrawn")
+                    ov.request_analysis()
+                    analyze.assert_not_called()
+                    frame["is_cutscene_active"] = False
+                    ov.refresh_telemetry()
+                    self.assertEqual(ov.root.state(), "normal")
+            finally:
+                ov.close()
+
+    def test_one_star_enables_live_navigation_and_keeps_explicit_analysis(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             ov = Overlay(settings_path=Path(tmpdir) / "settings.json", enable_windows_hooks=False)
             try:
@@ -445,7 +482,10 @@ class TestOverlayLifecycleAndQuestionPopup(unittest.TestCase):
                     self.assertEqual(ov.advice.get("1.0", "end-1c"), "已有的任务分析")
                     self.assertEqual(publish.call_count, 1)
                     ov.request_analysis()
-                    analyze.assert_not_called()
+                    analyze.assert_called_once()
+                    request = analyze.call_args.kwargs
+                    self.assertTrue(request["include_screen"])
+                    self.assertEqual(request["game_context"]["wanted_guide"]["live_state"]["wanted_level"], 1)
 
                     data["player_status"]["wanted_level"] = 0
                     ov.refresh_telemetry()
@@ -453,7 +493,7 @@ class TestOverlayLifecycleAndQuestionPopup(unittest.TestCase):
                     self.assertEqual(publish.call_args.args[0].command_payload["expires_at"], 0)
                     self.assertEqual(publish.call_args.args[1], cmd_path)
                     ov.request_analysis()
-                    analyze.assert_called_once()
+                    self.assertEqual(analyze.call_count, 2)
             finally:
                 ov.close()
 

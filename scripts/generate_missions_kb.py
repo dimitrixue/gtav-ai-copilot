@@ -261,7 +261,7 @@ def preserve_curated_fields(key: str, record: dict[str, Any], old_record: dict[s
     )
     if old_translation:
         record["title_zh"] = old_translation
-    for field in ("key_tips", "stock_guide"):
+    for field in ("key_tips", "stock_guide", "title_zh_hant", "title_zh_source", "aliases"):
         if old_record.get(field):
             record[field] = old_record[field]
     if key == "assassin_bus":

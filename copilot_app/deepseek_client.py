@@ -144,8 +144,6 @@ def resolve_api_endpoint() -> tuple[str, str, str, Any]:
     api_key = os.environ.get("PARATERA_API_KEY", "").strip()
     if api_key:
         base_url = os.environ.get("PARATERA_BASE_URL", PARATERA_BASE_URL).strip().rstrip("/")
-        if base_url != PARATERA_BASE_URL:
-            raise RuntimeError("PARATERA_BASE_URL 必须为 https://llmapi.paratera.com")
         url = base_url + "/v1/chat/completions"
         model = os.environ.get("PARATERA_MODEL", "").strip()
         if not model:

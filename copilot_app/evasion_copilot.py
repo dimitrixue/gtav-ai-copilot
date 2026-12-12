@@ -482,9 +482,45 @@ def _parse_burst_wheel_ids(raw: Any) -> tuple[int, ...] | None:
     return ids
 
 
+_OBJECTIVE_ZH = {
+    "Destination_Route": "前往任务标记",
+    "Enemy_Target": "处理标出的敌对目标",
+    "Ally_Target": "接应任务队友",
+    "Vehicle_Or_Item_Target": "接近任务载具或物品",
+    "Point_Of_Interest": "检查任务兴趣点",
+}
+
+
+def _mission_interactables(raw: Any, position: dict | None) -> list[dict[str, Any]]:
+    if not isinstance(raw, list):
+        return []
+    entries = []
+    for objective in raw:
+        if not isinstance(objective, dict) or objective.get("role") not in _OBJECTIVE_ZH:
+            continue
+        coords = {axis: _parse_optional_float(objective.get(axis)) for axis in "xyz"}
+        if not all(value is not None and math.isfinite(value) for value in coords.values()) or not any(coords.values()):
+            continue
+        distance = math.dist(tuple(coords.values()), tuple(position.values())) if position else None
+        if distance is None or distance > 250.0:
+            continue
+        entries.append({
+            "name": _OBJECTIVE_ZH[objective["role"]],
+            "kind": objective["role"],
+            "position": coords,
+            "distance": round(distance, 1),
+        })
+    return sorted(entries, key=lambda item: item["distance"])[:12]
+
+
 def to_unified_telemetry_frame(
     raw_telemetry: dict[str, Any],
     threats: list[PoliceThreat] | None = None,
+    *,
+    chapter: int | None = None,
+    mission_key: str | None = None,
+    objective_id: str | None = None,
+    objective_text: str | None = None,
 ) -> dict[str, Any]:
     """Convert gtav-ai-copilot raw JSON into a seamless-gaming-guide TelemetryFrame v1.0 dict.
 
@@ -545,6 +581,16 @@ def to_unified_telemetry_frame(
 
     mission_script = raw_telemetry.get("active_mission_script")
     is_mission = bool(raw_telemetry.get("is_mission_active"))
+    if is_mission and mission_script and mission_key is None:
+        from data_kb.rag_retriever import resolve_catalog_key, story_knowledge
+
+        mission_key = resolve_catalog_key(str(mission_script))
+        record = story_knowledge().get("missions", {}).get(mission_key, {})
+        objective_text = objective_text or record.get("title_zh")
+        chapter = chapter or record.get("chapter")
+    known_objective = is_mission and bool(mission_key and objective_text)
+    raw_objectives = raw_telemetry.get("active_objectives")
+    interactables = _mission_interactables(raw_objectives, pos) if is_mission else []
     cash = _parse_optional_float(status.get("money"))
 
     any_tyre = _parse_optional_bool(status.get("any_tyre_burst"))
@@ -567,10 +613,10 @@ def to_unified_telemetry_frame(
             "heading": heading is not None,
             "camera": False,
             "vitals": health_ratio is not None,
-            "objective": is_mission and bool(mission_script and mission_script != "freeroam"),
-            "region": bool(loc.get("zone_name")),
+            "objective": known_objective,
+            "region": bool(chapter or loc.get("zone_name")),
             "economy": cash is not None,
-            "entities": bool(nearby_hostiles),
+            "entities": bool(nearby_hostiles or interactables),
             "screen_capture": True,
         },
         "session": {
@@ -578,6 +624,8 @@ def to_unified_telemetry_frame(
             "in_combat": (wanted_level > 0) if wanted_level is not None else None,
         },
         "region": {
+            "chapter": chapter,
+            "zone_id": loc.get("zone_code"),
             "zone_name": loc.get("zone_name"),
             "sub_zone": loc.get("street_name"),
         },
@@ -593,13 +641,23 @@ def to_unified_telemetry_frame(
             "extra": {"armor": armor} if armor is not None else None,
         },
         "objective": (
-            {"current_id": mission_script, "current_text": mission_script}
-            if is_mission and mission_script and mission_script != "freeroam"
+            {"current_id": objective_id or mission_key, "current_text": objective_text}
+            if known_objective
             else None
         ),
         "economy": {"currencies": {"cash": cash} if cash is not None else None},
-        "entities": {"nearby_hostiles": nearby_hostiles or None},
+        "entities": {
+            "nearby_hostiles": nearby_hostiles or None,
+            "nearby_interactables": interactables or None,
+        },
         "extensions": {
+            "mission_script": mission_script,
+            "mission_key": mission_key,
+            "is_cutscene_active": _parse_optional_bool(raw_telemetry.get("is_cutscene_active")),
+            "is_player_control_on": _parse_optional_bool(raw_telemetry.get("is_player_control_on")),
+            "interior_id": _parse_optional_int(raw_telemetry.get("interior_id")),
+            "vehicle_model": status.get("vehicle_model") if isinstance(status.get("vehicle_model"), str) else None,
+            "vehicle_model_hash": _parse_optional_int(status.get("vehicle_model_hash")),
             "wanted_level": wanted_level,
             "in_vehicle": in_vehicle,
             "vehicle_name": veh_name,

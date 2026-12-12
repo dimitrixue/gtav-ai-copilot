@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
 import urllib.error
 
 COPILOT_ROOT = Path(__file__).resolve().parent.parent
@@ -95,6 +96,36 @@ class TestKnowledgeBaseAndStageGuidance(unittest.TestCase):
         self.assertEqual(get_mission_guide_for_api(question="序幕怎么过？")["mission_key"], "prologue1")
         self.assertIsNone(get_mission_guide_for_api(question="怎么打开设置？"))
 
+    def test_live_heist_branches_only_load_their_route(self) -> None:
+        for script, route in {
+            "docks_heista": "freighter", "docks_heistb": "offshore",
+            "agency_heist3a": "fire_crew", "agency_heist3b": "roof",
+        }.items():
+            with self.subTest(script=script):
+                guide = get_mission_guide_for_api(script)
+                self.assertEqual(guide["approach"], route)
+                self.assertEqual(set(guide["walkthrough"]["approaches"]), {route})
+                self.assertNotIn("steps", guide)
+                live = get_tactical_context({"active_mission_script": script})
+                self.assertFalse(live["knowledge_gap"])
+                self.assertEqual(len(live["clean_steps"]), live["audit"]["effective_step_count"])
+        self.assertFalse(get_tactical_context({"active_mission_script": "jewelry_heist"})["knowledge_gap"])
+
+    def test_correction_expires_and_resets_after_live_mission_switch(self) -> None:
+        coord = MissionCoordinator()
+        frame = _mission_frame(script="armenian3", is_mission=True, wanted=0, vehicle="On Foot")
+        with patch("mission_guidance.time.monotonic", return_value=1000):
+            coord.evaluate(frame)
+            coord.set_player_correction("节外生枝")
+        with patch("mission_guidance.time.monotonic", return_value=1300):
+            coord.evaluate(frame)
+            self.assertFalse(coord.player_correction)
+            coord.set_player_correction("节外生枝")
+            coord.evaluate(dict(frame, active_mission_script="family1"), telemetry_stale=True)
+            self.assertTrue(coord.player_correction)
+            coord.evaluate(dict(frame, active_mission_script="family1"))
+            self.assertFalse(coord.player_correction)
+
     def test_rag_retriever_compatibility_mapping_and_stub_filtering(self) -> None:
         # Preserves get_tactical_context contract & resolves C# script aliases
         ctx_fbi4 = get_tactical_context({"active_mission_script": "fbi4", "location": {"x": 0.0, "y": 0.0}})
@@ -117,11 +148,9 @@ class TestKnowledgeBaseAndStageGuidance(unittest.TestCase):
         self.assertFalse(ctx_family1["knowledge_gap"])
         self.assertEqual(get_mission_guide_for_api(question="与其父其子怎么过？")["mission_key"], "father_son")
 
-        # Unmapped script tonya1 honestly reports missing_data & knowledge_gap=True
         ctx_tonya1 = get_tactical_context({"active_mission_script": "tonya1"})
-        self.assertIsNone(ctx_tonya1["resolved_catalog_key"])
-        self.assertEqual(ctx_tonya1["coverage_tier"], "missing_data")
-        self.assertTrue(ctx_tonya1["knowledge_gap"])
+        self.assertEqual(ctx_tonya1["resolved_catalog_key"], "pulling_favors")
+        self.assertFalse(ctx_tonya1["knowledge_gap"])
 
     def test_no_time_based_auto_advance_and_player_correction_priority(self) -> None:
         coord = MissionCoordinator()
